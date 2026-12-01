@@ -2,12 +2,12 @@
 .console {
   --chapa: repeating-linear-gradient(
     90deg,
-    #111a2a 0 2px,
-    #91abc2 2px 3px,
-    #445a73 3px 6px,
-    #647990 6px 16px,
-    #5b7088 16px 22px,
-    #3a4d67 22px 24px
+    #242d36 0 2px,
+    #5c6872 2px 3px,
+    #35414c 3px 6px,
+    #46535e 6px 16px,
+    #414e59 16px 22px,
+    #323d47 22px 24px
   );
   border: 3px solid #6697c2;
   border-top-color: #abcce2;
@@ -23,7 +23,7 @@
 
 /* A chapa fica atrás da grade. As barras ocupam exatamente os espaços entre as células. */
 .stages {
-  --perfil: #101a29 0%, #354e65 18%, #799db7 39%, #c1d9e9 48%, #668aa5 58%, #354f66 76%, #121d2d 100%;
+  --perfil: #1c242e 0%, #424e59 21%, #7d8e9a 43%, #9baab4 51%, #667682 65%, #353f4a 87%, #1b232c 100%;
   --intervalo: clamp(5px, 1.4vw, 10px);
   --borda-interna: clamp(4px, 1vw, 9px);
   position: relative;
@@ -43,39 +43,27 @@
   grid-template: var(--trilhos) / var(--trilhos);
   pointer-events: none;
 }
-/* O reflexo atravessa o diâmetro do cano. Faixas discretas dão textura ao comprimento. */
+/* O reflexo contínuo acompanha o comprimento do cano. A sombra define a borda sobre a chapa. */
 .barra--vertical,
 .barra--horizontal {
   border-radius: 2px;
-  box-shadow: 1px 2px 2px #050c19b3;
-  background:
-    repeating-linear-gradient(var(--eixo), transparent 0 9px, #090f1b26 9px 10px, transparent 10px 19px),
-    linear-gradient(var(--diametro), var(--perfil));
+  background: linear-gradient(var(--diametro), var(--perfil));
+  box-shadow: 1px 1px 2px #080e1890;
 }
 .barra--vertical {
-  --eixo: to bottom;
   --diametro: to right;
   grid-area: 1 / var(--coluna) / -1;
   z-index: 1;
 }
 .barra--horizontal {
-  --eixo: to right;
   --diametro: to bottom;
   grid-area: var(--linha) / 1 / auto / -1;
 }
 
-/* O perímetro recebe um azul mais escuro para destacar a tubulação interna. */
+/* O perímetro usa aço grafite com um reflexo suave. */
 .barra--externa {
-  --perfil: #090f1c 0%, #263a50 30%, #4e667d 49%, #23364c 70%, #0b1423 100%;
-}
-.junta {
-  grid-area: var(--linha) / var(--coluna);
+  --perfil: #15191e 0%, #2d3339 24%, #5c646a 48%, #434b51 65%, #1b2025 100%;
   z-index: 2;
-  border-radius: 2px;
-  background:
-    linear-gradient(to bottom, #1a2839 0 16%, #b5cddd88 16% 32%, transparent 32% 70%, #19283baa 70% 100%),
-    linear-gradient(to right, var(--perfil));
-  box-shadow: 0 1px 1px #080e18a0;
 }
 
 /* O monitor encobre as barras centrais da grade. */
