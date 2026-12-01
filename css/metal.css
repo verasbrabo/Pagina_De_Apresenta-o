@@ -21,42 +21,54 @@
   box-shadow: inset 0 0 0 2px #1d304a, inset 0 0 0 3px #9ab1c7, 0 14px 36px #01040f9c;
 }
 
-/* O fundo da grade deixa o metal visível nas divisórias entre os quadrados. */
+/* A chapa fica atrás da grade. As barras ocupam exatamente os espaços entre as células. */
 .stages {
-  gap: clamp(5px, 1.4vw, 10px);
+  --intervalo: clamp(5px, 1.4vw, 10px);
+  --borda-interna: clamp(4px, 1vw, 9px);
+  position: relative;
+  isolation: isolate;
+  gap: var(--intervalo);
+  padding: var(--borda-interna);
   background: var(--chapa);
 }
-
-/* Quatro faixas de metal com luz no topo da curva e sombra sobre a chapa. */
-.stage {
-  --tubo: #192e48 0%, #628eae 20%, #cee7f7 36%, #729ab8 53%, #365879 77%, #192d45 100%;
-  --espessura: clamp(4px, 1.2vw, 8px);
-  border: 0;
-  border-radius: 7px;
-  background:
-    linear-gradient(to bottom, var(--tubo)) top / 100% var(--espessura) no-repeat,
-    linear-gradient(to bottom, var(--tubo)) bottom / 100% var(--espessura) no-repeat,
-    linear-gradient(to right, var(--tubo)) left / var(--espessura) 100% no-repeat,
-    linear-gradient(to right, var(--tubo)) right / var(--espessura) 100% no-repeat,
-    radial-gradient(circle, #254b76, #0b182e 76%);
-  box-shadow: 0 2px 1px #10192b, 2px 4px 4px #070d1bc4;
-}
-.stage::before {
-  content: "";
+.divisorias {
+  --perfil: #253a53 0%, #6386a4 21%, #d5edfb 36%, #83acc8 51%, #466885 73%, #1b2d45 100%;
   position: absolute;
-  inset: var(--espessura);
-  border-radius: 2px;
-  box-shadow: inset 0 2px 4px #040812cf;
+  inset: var(--borda-interna);
+  display: grid;
+  grid-template:
+    repeat(3, minmax(0, 1fr) var(--intervalo)) minmax(0, 1fr) /
+    repeat(3, minmax(0, 1fr) var(--intervalo)) minmax(0, 1fr);
   pointer-events: none;
 }
-
-/* A fase ativa usa o mesmo perfil arredondado com reflexos laranja. */
-.stage[data-current] {
-  --tubo: #5c291b 0%, #bb633d 20%, #ffe1b4 36%, #ff9a55 53%, #a84b2b 77%, #59281d 100%;
-  box-shadow: 0 2px 1px #331911, 2px 4px 4px #070d1bc4;
+.divisorias span {
+  border-radius: 2px;
+  box-shadow: 1px 2px 2px #050c19b3;
 }
-.stage:focus-visible {
-  outline-offset: calc(-2px - var(--espessura));
+.divisorias span:nth-child(-n+3) {
+  grid-row: 1 / -1;
+  background: linear-gradient(to right, var(--perfil));
+  z-index: 1;
+}
+.divisorias span:nth-child(n+4) {
+  grid-column: 1 / -1;
+  background: linear-gradient(to bottom, var(--perfil));
+}
+.divisorias span:nth-child(1) { grid-column: 2; }
+.divisorias span:nth-child(2) { grid-column: 4; }
+.divisorias span:nth-child(3) { grid-column: 6; }
+.divisorias span:nth-child(4) { grid-row: 2; }
+.divisorias span:nth-child(5) { grid-row: 4; }
+.divisorias span:nth-child(6) { grid-row: 6; }
+
+/* O monitor encobre as barras centrais, e cada quadrado tem uma borda plana. */
+.preview { z-index: 1; }
+.stage {
+  border-color: #7295b7;
+  box-shadow: inset 0 0 0 2px #142337;
+}
+.stage[data-current] {
+  border-color: var(--orange);
 }
 .console-heading,
 .controls {
