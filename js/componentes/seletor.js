@@ -5,41 +5,40 @@ const posicoesDoPerimetro = [
   [4, 1], [4, 2], [4, 3], [4, 4],
 ];
 
-function iniciarSeletor(grade, nomes, mostrarPrevia) {
+function iniciarSeletor(grade, conteudo, mostrarPrevia) {
   const paineisDecorativos = [];
-  const fases = nomes.flatMap((nome, indice) => {
-    const [linha, coluna] = posicoesDoPerimetro[indice];
+  const fases = posicoesDoPerimetro.flatMap(([linha, coluna], indice) => {
     if (paineisDosCantos.has(indice)) {
       const painel = criarPainelDoCanto(indice, linha, coluna);
       paineisDecorativos.push(painel);
       grade.append(painel.painel);
       return [];
     }
+    const fase = conteudo.get(indice);
     const botao = document.createElement('button');
     const canvas = document.createElement('canvas');
     botao.type = 'button';
     botao.className = 'stage';
     botao.style.gridArea = linha + ' / ' + coluna;
     botao.style.setProperty('--slot', indice);
-    botao.setAttribute('aria-label', nome);
-    canvas.width = canvas.height = 16;
+    botao.setAttribute('aria-label', fase.secao + ' · ' + fase.chefe);
     canvas.setAttribute('aria-hidden', 'true');
-    desenharIcone(canvas, indice);
+    desenharChefe(canvas, fase, 0, true);
     botao.append(canvas);
     grade.append(botao);
-    return [{botao, nome, indice, linha, coluna}];
+    return [{botao, fase, linha, coluna}];
   });
   animarPaineisDosCantos(paineisDecorativos);
 
   function selecionar(indice) {
-    const fase = fases[indice];
-    if (fase.botao.hasAttribute('data-current')) return;
+    const escolha = fases[indice];
+    if (escolha.botao.hasAttribute('data-current')) return;
     fases.forEach(({botao}, posicao) => {
       const ativo = posicao === indice;
       botao.toggleAttribute('data-current', ativo);
       botao.setAttribute('aria-pressed', String(ativo));
     });
-    mostrarPrevia(fase.indice, fase.nome);
+    mostrarPrevia(escolha.fase);
   }
 
   fases.forEach(({botao, linha, coluna}, indice) => {

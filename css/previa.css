@@ -27,3 +27,26 @@
   font-size: clamp(.75rem, 2.5vw, 1rem);
   text-align: center;
 }
+
+/* O nome do chefe vem acima da seção. O sprite cede espaço se o texto quebrar linha. */
+.preview canvas {
+  width: 100%;
+  max-width: 160px;
+  max-height: 100%;
+  object-fit: contain;
+}
+.preview figcaption {
+  line-height: 1.15;
+}
+.preview-chefe,
+.preview-secao {
+  display: block;
+}
+.preview-chefe {
+  text-wrap: balance;
+}
+.preview-secao {
+  margin-top: .2rem;
+  color: var(--blue);
+  font-size: clamp(.625rem, 2vw, .875rem);
+}

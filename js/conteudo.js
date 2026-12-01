@@ -1,7 +1,11 @@
-// Ícones provisórios na ordem do perímetro, começando pelo canto superior esquerdo.
-// Os nomes descrevem apenas o desenho e podem ser trocados quando as funções forem definidas.
-const conteudoDasFases = [
-  'Sinal', 'Foguete', 'Engrenagem', 'Radar',
-  'Satélite', 'Raio', 'Escudo', 'Cápsula',
-  'Diagnóstico', 'Chave', 'Ampulheta', 'Energia',
-];
+// A chave indica o quadrado no perímetro. Os quatro cantos ficam com os visores decorativos.
+const conteudoDasFases = new Map([
+  [1, {secao: 'Sobre mim', chefe: 'Piloto C', arte: 'piloto'}],
+  [2, {secao: 'Projeto em destaque', chefe: 'Guardião de Cobre', arte: 'guardiao'}],
+  [4, {secao: 'Habilidades', chefe: 'Mecânico Tríplice', arte: 'mecanico'}],
+  [5, {secao: 'Projetos', chefe: 'Caranguejo de Oficina', arte: 'caranguejo'}],
+  [6, {secao: 'Trajetória', chefe: 'Escalador de Trilhos', arte: 'escalador'}],
+  [7, {secao: 'Laboratório', chefe: 'Protótipo de Uma Roda', arte: 'prototipo'}],
+  [9, {secao: 'Currículo', chefe: 'Arquivista Matricial', arte: 'arquivista'}],
+  [10, {secao: 'Contato', chefe: 'Morcego de Rádio', arte: 'morcego'}],
+]);
