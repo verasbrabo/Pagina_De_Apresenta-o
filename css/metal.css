@@ -64,34 +64,14 @@
 /* O monitor encobre as barras centrais da grade. */
 .preview { z-index: 1; }
 
-/* Cada quadrado tem quatro faixas de metal unidas nos cantos.
-   O brilho atravessa a espessura de cada faixa para simular um tubo. */
+/* Os quadrados usam contornos planos. O relevo fica nas divisórias da grade. */
 .stage {
-  --aro: clamp(3px, .85vw, 6px);
-  border: 0;
-  border-radius: 6px;
-  background:
-    linear-gradient(to bottom, var(--perfil)) top / 100% var(--aro) no-repeat,
-    linear-gradient(to top, var(--perfil)) bottom / 100% var(--aro) no-repeat,
-    linear-gradient(to right, var(--perfil)) left / var(--aro) 100% no-repeat,
-    linear-gradient(to left, var(--perfil)) right / var(--aro) 100% no-repeat,
-    radial-gradient(circle, #254b76, #0b182e 76%);
-  box-shadow: 0 1px 2px #050c19b3;
-}
-.stage::before {
-  content: "";
-  position: absolute;
-  inset: var(--aro);
-  border-radius: 2px;
-  box-shadow: inset 0 2px 3px #040812cf;
-  pointer-events: none;
+  border: 2px solid #7295b7;
+  box-shadow: none;
 }
 .stage[data-current] {
-  --perfil: #52251b 0%, #b05d3a 21%, #ffe1b4 36%, #ff9a55 51%, #a84b2b 73%, #52251b 100%;
-  box-shadow: 0 1px 2px #050c19b3;
-}
-.stage:focus-visible {
-  outline-offset: calc(-2px - var(--aro));
+  border-color: var(--orange);
+  box-shadow: none;
 }
 .console-heading,
 .controls {
