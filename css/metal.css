@@ -78,11 +78,7 @@
   z-index: 3;
   padding: var(--borda-interna);
   border-radius: calc(var(--raio-externo) - 2px);
-  background: linear-gradient(150deg, #78909e 0%, #51636e 38%, #303b45 73%, #202930 100%);
-  box-shadow:
-    inset 0 0 0 1px #171e26,
-    inset 2px 3px 3px #bdcbd6b3,
-    inset -3px -4px 5px #0c111ad9;
+  background: #242c34;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
   pointer-events: none;
