@@ -23,7 +23,7 @@
 
 /* A chapa fica atrás da grade. As barras ocupam exatamente os espaços entre as células. */
 .stages {
-  --perfil: #253a53 0%, #6386a4 21%, #d5edfb 36%, #83acc8 51%, #466885 73%, #1b2d45 100%;
+  --perfil: #101a29 0%, #354e65 18%, #799db7 39%, #c1d9e9 48%, #668aa5 58%, #354f66 76%, #121d2d 100%;
   --intervalo: clamp(5px, 1.4vw, 10px);
   --borda-interna: clamp(4px, 1vw, 9px);
   position: relative;
@@ -43,18 +43,39 @@
   grid-template: var(--trilhos) / var(--trilhos);
   pointer-events: none;
 }
-.divisorias span {
+/* O reflexo atravessa o diâmetro do cano. Faixas discretas dão textura ao comprimento. */
+.barra--vertical,
+.barra--horizontal {
   border-radius: 2px;
   box-shadow: 1px 2px 2px #050c19b3;
+  background:
+    repeating-linear-gradient(var(--eixo), transparent 0 9px, #090f1b26 9px 10px, transparent 10px 19px),
+    linear-gradient(var(--diametro), var(--perfil));
 }
 .barra--vertical {
+  --eixo: to bottom;
+  --diametro: to right;
   grid-area: 1 / var(--coluna) / -1;
-  background: linear-gradient(to right, var(--perfil));
   z-index: 1;
 }
 .barra--horizontal {
+  --eixo: to right;
+  --diametro: to bottom;
   grid-area: var(--linha) / 1 / auto / -1;
-  background: linear-gradient(to bottom, var(--perfil));
+}
+
+/* O perímetro recebe um azul mais escuro para destacar a tubulação interna. */
+.barra--externa {
+  --perfil: #090f1c 0%, #263a50 30%, #4e667d 49%, #23364c 70%, #0b1423 100%;
+}
+.junta {
+  grid-area: var(--linha) / var(--coluna);
+  z-index: 2;
+  border-radius: 2px;
+  background:
+    linear-gradient(to bottom, #1a2839 0 16%, #b5cddd88 16% 32%, transparent 32% 70%, #19283baa 70% 100%),
+    linear-gradient(to right, var(--perfil));
+  box-shadow: 0 1px 1px #080e18a0;
 }
 
 /* O monitor encobre as barras centrais da grade. */
