@@ -88,8 +88,12 @@
   pointer-events: none;
 }
 
-/* O aro central tem cantos retos por dentro e por fora. */
-.preview::after { border-radius: 0; }
+/* O aro central usa o laranja sólido da seleção e cantos retos. */
+.preview::after {
+  border-radius: 0;
+  background: var(--orange);
+  box-shadow: none;
+}
 
 /* As luvas são mais largas do que os canos e cobrem só a faixa do aro. */
 .encaixe {
@@ -114,7 +118,7 @@
 /* O monitor fica sobre as barras. Os encaixes alinham-se ao eixo central de cada lado. */
 .preview {
   z-index: 1;
-  border: 2px solid #76b6e9;
+  border: 2px solid var(--orange);
   border-radius: 0;
   padding: calc(var(--borda-interna) + 5px);
   overflow: hidden;
