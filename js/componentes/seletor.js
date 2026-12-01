@@ -18,7 +18,7 @@ function iniciarSeletor(grade, conteudo, mostrarPrevia) {
     const botao = document.createElement('button');
     const canvas = document.createElement('canvas');
     botao.type = 'button';
-    botao.className = 'stage';
+    botao.className = fase.retratoAproximado ? 'stage stage--retrato' : 'stage';
     botao.style.gridArea = linha + ' / ' + coluna;
     botao.style.setProperty('--slot', indice);
     botao.setAttribute('aria-label', fase.secao + ' · ' + fase.chefe);

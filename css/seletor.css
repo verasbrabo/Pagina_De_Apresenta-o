@@ -86,3 +86,9 @@
   image-rendering: pixelated;
   filter: drop-shadow(0 1px 1px #263841aa);
 }
+
+/* Retratos em primeiro plano preenchem o quadrado de seleção. */
+.stage--retrato canvas {
+  width: 94%;
+  max-width: 100px;
+}

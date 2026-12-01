@@ -1,9 +1,9 @@
 // A chave indica o quadrado no perímetro. Os quatro cantos ficam com os visores decorativos.
 const conteudoDasFases = new Map([
-  [1, {secao: 'Sobre mim', chefe: 'Piloto C', arte: 'piloto'}],
+  [1, {secao: 'Sobre mim', chefe: 'Piloto C', arte: 'piloto', retratoAproximado: true}],
   [2, {secao: 'Projeto em destaque', chefe: 'Guardião de Cobre', arte: 'guardiao'}],
   [4, {secao: 'Habilidades', chefe: 'Mecânico Tríplice', arte: 'mecanico'}],
-  [5, {secao: 'Projetos', chefe: 'Caranguejo de Oficina', arte: 'caranguejo'}],
+  [5, {secao: 'Projetos', chefe: 'Caranguejo de Oficina', arte: 'caranguejo', retratoAproximado: true}],
   [6, {secao: 'Trajetória', chefe: 'Escalador de Trilhos', arte: 'escalador'}],
   [7, {secao: 'Laboratório', chefe: 'Protótipo de Uma Roda', arte: 'prototipo'}],
   [9, {secao: 'Currículo', chefe: 'Arquivista Matricial', arte: 'arquivista'}],

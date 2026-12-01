@@ -6,14 +6,25 @@ const paletaDosChefes = {
 
 const spritesDosChefes = {
   piloto(bloco, quadro) {
-    // Capacete pessoal com a letra C e visor que pisca.
-    bloco('sombra', 3, 23, 26, 8); bloco('ferro', 5, 23, 22, 6);
-    bloco('sombra', 5, 8, 22, 16); bloco('azul', 7, 5, 18, 18);
-    bloco('ferro', 10, 3, 13, 3); bloco('luz', 10, 5, 13, 2);
-    bloco('sombra', 12, 10, 15, 8); bloco('luz', 14, 11, 12, quadro === 3 ? 2 : 5);
-    bloco('cobre', 6, 10, 6, 10); bloco('laranja', 7, 11, 4, 8);
-    bloco('sombra', 8, 13, 3, 1); bloco('sombra', 8, 14, 1, 3); bloco('sombra', 8, 17, 3, 1);
-    bloco('azul', 19, 18, 7, 4); bloco('luz', 22, 19, 3, 1); bloco('laranja', 14, 25, 5, 2);
+    // Capacete inclinado em três quartos, com viseira e o C na proteção lateral.
+    const face = (cor, ...pontos) => poligonoEmPixels(bloco, cor, pontos);
+    face('sombra', 0,32, 0,24, 5,20, 3,14, 4,8, 9,2, 19,0, 26,2, 31,9, 30,16, 32,20, 29,26, 32,30, 32,32);
+    face('ferro', 0,25, 8,20, 21,21, 30,26, 32,32, 0,32);
+    face('azul', 0,28, 6,25, 12,25, 18,32, 0,32);
+    face('luz', 2,28, 6,25, 10,25, 12,27, 4,29);
+    face('azul', 5,10, 9,5, 16,2, 24,3, 28,6, 30,10, 26,13, 21,11, 15,7, 11,8, 9,14, 7,19);
+    face('luz', 8,8, 15,3, 23,3, 27,5, 17,5, 13,7, 10,12, 6,14);
+    face('ferro', 13,9, 19,10, 24,14, 29,12, 30,17, 28,19, 31,21, 28,25, 20,26, 13,22);
+    face('cobre', 9,11, 14,9, 17,11, 17,21, 14,24, 9,22, 7,17);
+    face('laranja', 9,12, 14,10, 15,13, 15,21, 12,22, 9,20);
+    bloco('sombra', 10,14, 4,1); bloco('sombra', 10,15, 1,4); bloco('sombra', 10,19, 4,1);
+    face('sombra', 16,11, 23,14, 29,12, 28,17, 24,20, 19,18, 17,16);
+    if (quadro !== 3) {
+      face('luz', 18,13, 23,15, 28,13, 27,16, 24,18, 20,17);
+      bloco('brilho', 24,15, 3,1);
+    }
+    face('azul', 16,22, 22,23, 29,21, 28,24, 23,26, 18,25);
+    bloco('laranja', 23,28, 5,2);
   },
 
   guardiao(bloco, quadro) {
@@ -53,14 +64,24 @@ const spritesDosChefes = {
   },
 
   caranguejo(bloco, quadro) {
-    // Robô baixo e largo, com pinças e um cartucho que sai do compartimento.
-    bloco('sombra', 5, 17, 22, 11); bloco('ferro', 8, 13, 16, 11);
-    bloco('azul', 10, 10, 12, 5); bloco('sombra', 12, 11, 8, 5);
-    bloco('laranja', 15, 6 - quadro % 3, 5, 8); bloco('brilho', 16, 7 - quadro % 3, 3, 1);
-    bloco('luz', 11, 17, 10, 2); bloco('cobre', 1, 14, 7, 9); bloco('cobre', 24, 13, 7, 10);
-    bloco('laranja', 1, 13, 3, 4); bloco('laranja', 28, 12, 3, 5);
-    bloco('sombra', 1, 17, 3, 2); bloco('sombra', 28, 17, 3, 2);
-    bloco('ferro', 5, 25, 5, 4); bloco('ferro', 22, 25, 5, 4);
+    // A carapaça de cobre e a pinça em primeiro plano identificam o rosto do chefe.
+    const face = (cor, ...pontos) => poligonoEmPixels(bloco, cor, pontos);
+    face('sombra', 0,32, 0,23, 3,19, 2,12, 5,6, 12,2, 23,1, 29,5, 32,12, 28,20, 31,23, 32,32);
+    face('ferro', 0,26, 8,21, 22,20, 29,24, 32,32, 0,32);
+    face('cobre', 3,14, 6,7, 14,3, 23,2, 29,6, 31,12, 26,17, 16,14, 10,20, 5,20);
+    face('laranja', 5,12, 8,7, 15,4, 23,3, 28,6, 27,9, 22,7, 15,8, 10,12, 8,16);
+    face('brilho', 10,7, 16,4, 22,4, 23,5, 16,6, 12,8);
+    face('sombra', 10,13, 17,10, 22,11, 28,14, 25,20, 21,24, 14,23, 10,19);
+    face('azul', 11,20, 16,20, 21,23, 24,20, 26,23, 22,27, 16,27, 12,24);
+    face('luz', 14,13, 19,12, 23,14, 21,17, 18,16, 15,16);
+    bloco(quadro % 3 === 1 ? 'brilho' : 'laranja', 20,14, 2,2);
+    face('cobre', 15,25, 20,24, 23,28, 20,31, 15,30);
+    // A pinça recortada reforça a silhueta e se abre no quadro intermediário.
+    const abertura = quadro % 3 === 1 ? 2 : 0;
+    face('sombra', 23,32, 21,27, 23,23, 27,21-abertura, 32,20-abertura, 32,24, 29,26, 32,27, 32,32);
+    face('laranja', 24,30, 23,27, 25,24, 28,22-abertura, 32,21-abertura, 32,23, 28,25, 29,27, 32,27, 32,30, 29,32, 25,32);
+    face('brilho', 25,26, 28,23-abertura, 32,22-abertura, 32,23-abertura, 27,26);
+    face('azul', 1,27, 7,23, 11,23, 10,27, 7,31, 0,31);
   },
 
   prototipo(bloco, quadro) {
@@ -104,15 +125,41 @@ const spritesDosChefes = {
   },
 };
 
+// Preenche polígonos linha a linha para manter as diagonais no estilo pixel art.
+function poligonoEmPixels(bloco, cor, pontos) {
+  const vertices = [];
+  for (let i = 0; i < pontos.length; i += 2) {
+    vertices.push([pontos[i], pontos[i + 1]]);
+  }
+  const alturas = vertices.map(([, y]) => y);
+  for (let y = Math.min(...alturas); y < Math.max(...alturas); y++) {
+    const cortes = [];
+    const linha = y + .5;
+    vertices.forEach(([x1, y1], i) => {
+      const [x2, y2] = vertices[(i + 1) % vertices.length];
+      if ((y1 > linha) !== (y2 > linha)) {
+        cortes.push(x1 + (linha - y1) * (x2 - x1) / (y2 - y1));
+      }
+    });
+    cortes.sort((a, b) => a - b);
+    for (let i = 0; i < cortes.length; i += 2) {
+      const inicio = Math.ceil(cortes[i] - .5);
+      const fim = Math.ceil(cortes[i + 1] - .5);
+      if (fim > inicio) bloco(cor, inicio, y, fim - inicio, 1);
+    }
+  }
+}
+
 // O botão usa o retrato recortado. O monitor mostra o corpo inteiro e os efeitos.
 function desenharChefe(canvas, fase, quadro = 0, retrato = false) {
-  const tamanho = retrato ? 24 : 32;
+  const recortar = retrato && !fase.retratoAproximado;
+  const tamanho = recortar ? 24 : 32;
   if (canvas.width !== tamanho || canvas.height !== tamanho) {
     canvas.width = canvas.height = tamanho;
   }
   const contexto = canvas.getContext('2d');
   contexto.clearRect(0, 0, tamanho, tamanho);
-  const deslocamento = retrato ? 4 : 0;
+  const deslocamento = recortar ? 4 : 0;
   spritesDosChefes[fase.arte]((cor, x, y, largura, altura) => {
     contexto.fillStyle = paletaDosChefes[cor];
     contexto.fillRect(x - deslocamento, y - deslocamento, largura, altura);
