@@ -41,14 +41,14 @@
   z-index: 0;
   display: grid;
   grid-template: var(--trilhos) / var(--trilhos);
+  filter: drop-shadow(0 1px 1px #080e1866);
   pointer-events: none;
 }
-/* O reflexo contínuo acompanha o comprimento do cano. A sombra define a borda sobre a chapa. */
+/* A sombra é projetada pela tubulação inteira, sem cortes nas interseções. */
 .barra--vertical,
 .barra--horizontal {
   border-radius: 2px;
   background: linear-gradient(var(--diametro), var(--perfil));
-  box-shadow: 1px 1px 2px #080e1890;
 }
 .barra--vertical {
   --diametro: to right;
@@ -58,6 +58,13 @@
 .barra--horizontal {
   --diametro: to bottom;
   grid-area: var(--linha) / 1 / auto / -1;
+}
+
+/* O reflexo difuso liga as faixas de luz das duas barras no cruzamento. */
+.reflexo-juncao {
+  grid-area: var(--linha) / var(--coluna);
+  z-index: 2;
+  background: radial-gradient(ellipse closest-side, #b0bec880, #8294a170 52%, transparent);
 }
 
 /* O perímetro usa aço grafite com um reflexo suave. */
