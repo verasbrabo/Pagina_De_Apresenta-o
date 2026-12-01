@@ -1,0 +1,47 @@
+/* O quadro metálico contém uma grade quadrada com doze botões no perímetro. */
+.console {
+  width: min(100%, 36rem);
+  margin: 0 auto 2rem;
+  padding: clamp(.65rem, 3vw, 1.4rem);
+  border: 2px solid #527ead;
+  background: linear-gradient(135deg, #2c4666, #111b32 45%, #243e60);
+  box-shadow: inset 0 0 0 4px #0b152a, 0 14px 36px #01040f9c;
+}
+.console-heading {
+  color: var(--blue);
+  font-size: .875rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  margin-bottom: .8rem;
+}
+.stages {
+  display: grid;
+  grid-template: repeat(4, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  gap: clamp(3px, 1vw, 8px);
+  aspect-ratio: 1;
+  padding: clamp(4px, 1vw, 9px);
+  border: 2px solid #76b6e9;
+  background: #070f22;
+  box-shadow: inset 0 0 0 2px #274968;
+}
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 2px solid #618bb4;
+  background: radial-gradient(circle, #254b76, #0b182e 72%);
+  box-shadow: inset 0 0 0 2px #0c162a, inset 0 0 0 4px #376497;
+  animation: entrada .26s steps(4,end) backwards;
+  animation-delay: calc(var(--slot) * 35ms);
+}
+.stage canvas { width: 68%; max-width: 64px; height: auto; image-rendering: pixelated; }
+.stage[data-current] { border-color: var(--orange); box-shadow: inset 0 0 0 2px #321817, inset 0 0 14px #ff934d60; }
+.stage[data-current] canvas { animation: pulso .55s steps(2,end) 2; }
+.stage:focus-visible { outline: 2px solid white; outline-offset: -6px; }
+.controls { margin-top: .9rem; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+@keyframes entrada { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pulso { 50% { transform: translateY(-3px); } }
