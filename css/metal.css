@@ -88,10 +88,16 @@
   pointer-events: none;
 }
 
-/* O aro central usa o laranja sólido da seleção e cantos retos. */
+/* O reflexo corre ao longo do cobre. As bordas escuras dão volume ao tubo. */
 .preview::after {
+  --cobre: #4b241c 0%, #834735 17%, #bf7958 34%, #edb28a 44%, #cc8964 54%, #9f583f 72%, #592a21 100%;
   border-radius: 0;
-  background: var(--orange);
+  background:
+    repeating-linear-gradient(105deg, #ffd9b810 0 1px, transparent 1px 4px),
+    linear-gradient(to bottom, var(--cobre)) top / 100% var(--borda-interna) no-repeat,
+    linear-gradient(to top, var(--cobre)) bottom / 100% var(--borda-interna) no-repeat,
+    linear-gradient(to right, var(--cobre)) left / var(--borda-interna) 100% no-repeat,
+    linear-gradient(to left, var(--cobre)) right / var(--borda-interna) 100% no-repeat;
   box-shadow: none;
 }
 
@@ -118,7 +124,7 @@
 /* O monitor fica sobre as barras. Os encaixes alinham-se ao eixo central de cada lado. */
 .preview {
   z-index: 1;
-  border: 2px solid var(--orange);
+  border: 2px solid #693b30;
   border-radius: 0;
   padding: calc(var(--borda-interna) + 5px);
   overflow: hidden;
