@@ -46,22 +46,22 @@
 @keyframes entrada { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pulso { 50% { transform: translateY(-3px); } }
 
-/* Chapas prateadas com emendas finas e textura de aço escovado. */
+/* Chapas de aço azul-grafite com emendas finas e textura de aço escovado. */
 .painel-canto {
   --passo-rebite: clamp(7px, 1.15vw, 11px);
-  --rebite: radial-gradient(circle at center, #f6faf9 0 .55px, #aebcc0 .9px 1.35px, #56676f 1.7px 2px, transparent 2.4px);
+  --rebite: radial-gradient(circle at center, #a8c7dc 0 .55px, #67849c .9px 1.35px, #26374a 1.7px 2px, transparent 2.4px);
   display: grid;
   place-items: center;
   position: relative;
   min-width: 0;
   min-height: 0;
   border: 1px solid;
-  border-color: #d0dcde #64757b #53636a #b7c6cb;
+  border-color: #647d94 #33485c #253649 #536d85;
   background:
-    repeating-linear-gradient(113deg, #edf4f42b 0 1px, transparent 1px 4px, #455d6319 4px 5px, transparent 5px 8px),
-    linear-gradient(90deg, transparent 0 31%, #687b83 31% 32%, #dbe4e6 32% 33%, transparent 33%) top / 100% 32% no-repeat,
-    linear-gradient(180deg, transparent 0 31%, #62747b 31% 32%, #dbe4e6 32% 33%, transparent 33%),
-    linear-gradient(135deg, #879ba3 0%, #d5dfe1 42%, #9eafb5 65%, #bfcdd0 85%, #81949b);
+    repeating-linear-gradient(113deg, #a6c9e21c 0 1px, transparent 1px 4px, #101e3050 4px 5px, transparent 5px 8px),
+    linear-gradient(90deg, transparent 0 31%, #223244 31% 32%, #536e84 32% 33%, transparent 33%) top / 100% 32% no-repeat,
+    linear-gradient(180deg, transparent 0 31%, #1c2b3c 31% 32%, #536e84 32% 33%, transparent 33%),
+    linear-gradient(135deg, #34495f 0%, #526b81 42%, #354b62 65%, #425d73 85%, #293a4e);
 }
 
 /* Fileiras de rebites acompanham o perímetro e a emenda horizontal. */
