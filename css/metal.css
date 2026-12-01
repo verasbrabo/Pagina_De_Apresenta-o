@@ -23,6 +23,7 @@
 
 /* A chapa fica atrás da grade. As barras ocupam exatamente os espaços entre as células. */
 .stages {
+  --perfil: #253a53 0%, #6386a4 21%, #d5edfb 36%, #83acc8 51%, #466885 73%, #1b2d45 100%;
   --intervalo: clamp(5px, 1.4vw, 10px);
   --borda-interna: clamp(4px, 1vw, 9px);
   position: relative;
@@ -32,7 +33,6 @@
   background: var(--chapa);
 }
 .divisorias {
-  --perfil: #253a53 0%, #6386a4 21%, #d5edfb 36%, #83acc8 51%, #466885 73%, #1b2d45 100%;
   position: absolute;
   inset: var(--borda-interna);
   display: grid;
@@ -61,14 +61,37 @@
 .divisorias span:nth-child(5) { grid-row: 4; }
 .divisorias span:nth-child(6) { grid-row: 6; }
 
-/* O monitor encobre as barras centrais, e cada quadrado tem uma borda plana. */
+/* O monitor encobre as barras centrais da grade. */
 .preview { z-index: 1; }
+
+/* Cada quadrado tem quatro faixas de metal unidas nos cantos.
+   O brilho atravessa a espessura de cada faixa para simular um tubo. */
 .stage {
-  border-color: #7295b7;
-  box-shadow: inset 0 0 0 2px #142337;
+  --aro: clamp(3px, .85vw, 6px);
+  border: 0;
+  border-radius: 6px;
+  background:
+    linear-gradient(to bottom, var(--perfil)) top / 100% var(--aro) no-repeat,
+    linear-gradient(to top, var(--perfil)) bottom / 100% var(--aro) no-repeat,
+    linear-gradient(to right, var(--perfil)) left / var(--aro) 100% no-repeat,
+    linear-gradient(to left, var(--perfil)) right / var(--aro) 100% no-repeat,
+    radial-gradient(circle, #254b76, #0b182e 76%);
+  box-shadow: 0 1px 2px #050c19b3;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: var(--aro);
+  border-radius: 2px;
+  box-shadow: inset 0 2px 3px #040812cf;
+  pointer-events: none;
 }
 .stage[data-current] {
-  border-color: var(--orange);
+  --perfil: #52251b 0%, #b05d3a 21%, #ffe1b4 36%, #ff9a55 51%, #a84b2b 73%, #52251b 100%;
+  box-shadow: 0 1px 2px #050c19b3;
+}
+.stage:focus-visible {
+  outline-offset: calc(-2px - var(--aro));
 }
 .console-heading,
 .controls {
