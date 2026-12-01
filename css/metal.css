@@ -91,9 +91,15 @@
 /* O reflexo corre ao longo do cobre. As bordas escuras dão volume ao tubo. */
 .preview::after {
   --cobre: #4b241c 0%, #834735 17%, #bf7958 34%, #edb28a 44%, #cc8964 54%, #9f583f 72%, #592a21 100%;
-  border-radius: 0;
+  --curva-cobre: #592a21 0%, #9f583f 28%, #cc8964 46%, #edb28a 56%, #bf7958 66%, #834735 83%, #4b241c 100%;
+  border-radius: calc(var(--raio-cobre) - 2px);
   background:
     repeating-linear-gradient(105deg, #ffd9b810 0 1px, transparent 1px 4px),
+    /* Cada curva liga as faixas de brilho dos dois tubos adjacentes. */
+    radial-gradient(circle var(--borda-interna) at bottom right, var(--curva-cobre)) top left / var(--borda-interna) var(--borda-interna) no-repeat,
+    radial-gradient(circle var(--borda-interna) at bottom left, var(--curva-cobre)) top right / var(--borda-interna) var(--borda-interna) no-repeat,
+    radial-gradient(circle var(--borda-interna) at top right, var(--curva-cobre)) bottom left / var(--borda-interna) var(--borda-interna) no-repeat,
+    radial-gradient(circle var(--borda-interna) at top left, var(--curva-cobre)) bottom right / var(--borda-interna) var(--borda-interna) no-repeat,
     linear-gradient(to bottom, var(--cobre)) top / 100% var(--borda-interna) no-repeat,
     linear-gradient(to top, var(--cobre)) bottom / 100% var(--borda-interna) no-repeat,
     linear-gradient(to right, var(--cobre)) left / var(--borda-interna) 100% no-repeat,
@@ -123,9 +129,10 @@
 
 /* O monitor fica sobre as barras. Os encaixes alinham-se ao eixo central de cada lado. */
 .preview {
+  --raio-cobre: clamp(5px, .85vw, 8px);
   z-index: 1;
   border: 2px solid #693b30;
-  border-radius: 0;
+  border-radius: var(--raio-cobre);
   padding: calc(var(--borda-interna) + 5px);
   overflow: hidden;
 }
