@@ -33,33 +33,29 @@
   background: var(--chapa);
 }
 .divisorias {
+  /* As faixas externas ocupam o preenchimento da grade. As internas ocupam os intervalos. */
+  --trilhos: var(--borda-interna) repeat(3, minmax(0, 1fr) var(--intervalo))
+    minmax(0, 1fr) var(--borda-interna);
   position: absolute;
-  inset: var(--borda-interna);
+  inset: 0;
+  z-index: 0;
   display: grid;
-  grid-template:
-    repeat(3, minmax(0, 1fr) var(--intervalo)) minmax(0, 1fr) /
-    repeat(3, minmax(0, 1fr) var(--intervalo)) minmax(0, 1fr);
+  grid-template: var(--trilhos) / var(--trilhos);
   pointer-events: none;
 }
 .divisorias span {
   border-radius: 2px;
   box-shadow: 1px 2px 2px #050c19b3;
 }
-.divisorias span:nth-child(-n+3) {
-  grid-row: 1 / -1;
+.barra--vertical {
+  grid-area: 1 / var(--coluna) / -1;
   background: linear-gradient(to right, var(--perfil));
   z-index: 1;
 }
-.divisorias span:nth-child(n+4) {
-  grid-column: 1 / -1;
+.barra--horizontal {
+  grid-area: var(--linha) / 1 / auto / -1;
   background: linear-gradient(to bottom, var(--perfil));
 }
-.divisorias span:nth-child(1) { grid-column: 2; }
-.divisorias span:nth-child(2) { grid-column: 4; }
-.divisorias span:nth-child(3) { grid-column: 6; }
-.divisorias span:nth-child(4) { grid-row: 2; }
-.divisorias span:nth-child(5) { grid-row: 4; }
-.divisorias span:nth-child(6) { grid-row: 6; }
 
 /* O monitor encobre as barras centrais da grade. */
 .preview { z-index: 1; }
