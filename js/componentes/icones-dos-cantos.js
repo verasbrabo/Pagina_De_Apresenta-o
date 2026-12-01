@@ -1,70 +1,49 @@
-// Cada canto tem uma silhueta própria. As funções desenham em uma grade de 24 × 24.
-function retangulo(contexto, cor, x, y, largura, altura) {
-  contexto.fillStyle = cor;
-  contexto.fillRect(x, y, largura, altura);
-}
-
-function desenharSinal(contexto, quadro) {
-  const bloco = (...args) => retangulo(contexto, ...args);
-  bloco('#273e55', 1, 5, 22, 15);
-  bloco('#90b5cd', 2, 4, 20, 2);
-  bloco('#0a202e', 3, 7, 14, 10);
-  bloco('#31566c', 3, 12, 14, 1);
-  bloco('#ffc17d', 19, 8, 2, 2);
-  bloco('#678ca1', 19, 12, 2, 4);
-  const onda = [12, 12, 11, 8, 10, 14, 12];
-  onda.forEach((_, coluna) => {
-    const y = onda[(coluna + quadro) % onda.length];
-    bloco('#8df9ee', 3 + coluna * 2, y, 2, 1);
-  });
-}
-
-function desenharRadar(contexto, quadro) {
-  // Uma borda octogonal envolve a varredura, desenhada em passos discretos.
-  const bloco = (...args) => retangulo(contexto, ...args);
-  bloco('#476b83', 5, 3, 14, 18);
-  bloco('#476b83', 3, 5, 18, 14);
-  bloco('#103445', 6, 5, 12, 14);
-  bloco('#103445', 5, 6, 14, 12);
-  bloco('#28566c', 6, 11, 12, 1);
-  bloco('#28566c', 11, 6, 1, 12);
-  const direcoes = [[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
-  const [dx, dy] = direcoes[quadro % direcoes.length];
-  for (let passo = 0; passo < 6; passo++) {
-    bloco('#81ebdf', 11 + dx * passo, 11 + dy * passo, 1, 1);
-  }
-  bloco('#ffab65', 15, 8, 2, 2);
-}
-
-function desenharDiagnostico(contexto, quadro) {
-  const bloco = (...args) => retangulo(contexto, ...args);
-  bloco('#43657e', 4, 3, 16, 19);
-  bloco('#a8c3d3', 5, 3, 14, 1);
-  bloco('#0c2237', 6, 6, 12, 12);
-  bloco('#ff9c54', 7, 19, 2, 1);
-  bloco('#5e92ae', 14, 19, 3, 1);
-  const alturas = [2, 4, 6, 7, 5, 3];
-  for (let coluna = 0; coluna < 3; coluna++) {
-    const altura = alturas[(quadro + coluna * 2) % alturas.length];
-    bloco('#89deff', 7 + coluna * 4, 16 - altura, 2, altura);
-  }
-}
-
-function desenharEnergia(contexto, quadro) {
-  const bloco = (...args) => retangulo(contexto, ...args);
-  bloco('#c1875e', 20, 10, 2, 4);
-  bloco('#8b5139', 2, 7, 19, 11);
-  bloco('#dc9a6b', 3, 7, 17, 1);
-  bloco('#291d25', 4, 9, 15, 7);
-  for (let segmento = 0; segmento < 4; segmento++) {
-    const cor = segmento <= quadro % 4 ? '#ffae5e' : '#684234';
-    bloco(cor, 5 + segmento * 3, 10, 2, 5);
-  }
-}
-
+// Os cantos exibem palavras decorativas. A cor distingue os quatro visores.
 const paineisDosCantos = new Map([
-  [0, desenharSinal], [3, desenharRadar], [8, desenharDiagnostico], [11, desenharEnergia],
+  [0, {palavra: 'SINAL', cor: '#83f0d2'}],
+  [3, {palavra: 'RADAR', cor: '#89deff'}],
+  [8, {palavra: 'DIAG', cor: '#a2cfff'}],
+  [11, {palavra: 'CARGA', cor: '#ffc181'}],
 ]);
+
+// Alfabeto pixelado de 3 × 5. Cada linha representa três pixels acesos ou apagados.
+const letrasDosVisores = {
+  A: ['010', '101', '111', '101', '101'],
+  C: ['111', '100', '100', '100', '111'],
+  D: ['110', '101', '101', '101', '110'],
+  G: ['111', '100', '101', '101', '111'],
+  I: ['111', '010', '010', '010', '111'],
+  L: ['100', '100', '100', '100', '111'],
+  N: ['110', '110', '101', '011', '011'],
+  R: ['110', '101', '110', '101', '101'],
+  S: ['111', '100', '111', '001', '111'],
+};
+
+function desenharVisor(contexto, {palavra, cor}, quadro) {
+  function bloco(tinta, x, y, largura, altura) {
+    contexto.fillStyle = tinta;
+    contexto.fillRect(x, y, largura, altura);
+  }
+  // Duas faixas de luz na moldura deixam o visor com aparência de peça encaixada.
+  bloco('#122338', 1, 3, 30, 18);
+  bloco('#5b778e', 2, 3, 28, 17);
+  bloco('#aac3d5', 3, 3, 25, 1);
+  bloco('#233952', 3, 5, 26, 14);
+  bloco('#081927', 4, 6, 24, 11);
+  const inicio = Math.floor((32 - (palavra.length * 4 - 1)) / 2);
+  [...palavra].forEach((letra, indice) => {
+    letrasDosVisores[letra].forEach((linha, y) => {
+      [...linha].forEach((pixel, x) => {
+        if (pixel === '1') bloco(cor, inicio + indice * 4 + x, 7 + y * 2, 1, 2);
+      });
+    });
+  });
+  // As luzes indicadoras correm abaixo do texto, que fica sempre aceso.
+  bloco('#2f465b', 9, 18, 14, 2);
+  for (let luz = 0; luz < 3; luz++) {
+    bloco(luz === Math.floor(quadro / 2) % 3 ? '#ff9c54' : '#765445', 11 + luz * 4, 18, 2, 1);
+  }
+}
 
 function criarPainelDoCanto(indice, linha, coluna) {
   const painel = document.createElement('div');
@@ -72,15 +51,16 @@ function criarPainelDoCanto(indice, linha, coluna) {
   painel.style.gridArea = linha + ' / ' + coluna;
   painel.setAttribute('aria-hidden', 'true');
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 24;
+  canvas.width = 32;
+  canvas.height = 24;
   painel.append(canvas);
   const contexto = canvas.getContext('2d');
 
   return {
     painel,
     desenhar(quadro) {
-      contexto.clearRect(0, 0, 24, 24);
-      paineisDosCantos.get(indice)(contexto, quadro);
+      contexto.clearRect(0, 0, canvas.width, canvas.height);
+      desenharVisor(contexto, paineisDosCantos.get(indice), quadro);
     },
   };
 }
