@@ -2,7 +2,7 @@
 const conteudoDasFases = new Map([
   [1, {secao: 'Sobre mim', chefe: 'Piloto C', arte: 'piloto', retratoAproximado: true}],
   [2, {secao: 'Projeto em destaque', chefe: 'Guardião de Cobre', arte: 'guardiao', retratoAproximado: true}],
-  [4, {secao: 'Habilidades', chefe: 'Mecânico Tríplice', arte: 'mecanico'}],
+  [4, {secao: 'Habilidades', chefe: 'Mecânico Tríplice', arte: 'mecanico', retratoAproximado: true}],
   [5, {secao: 'Projetos', chefe: 'Caranguejo de Oficina', arte: 'caranguejo', retratoAproximado: true}],
   [6, {secao: 'Trajetória', chefe: 'Escalador de Trilhos', arte: 'escalador', retratoAproximado: true}],
   [7, {secao: 'Laboratório', chefe: 'Protótipo de Uma Roda', arte: 'prototipo', retratoAproximado: true}],
