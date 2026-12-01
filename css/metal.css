@@ -88,6 +88,9 @@
   pointer-events: none;
 }
 
+/* O aro central tem cantos retos por dentro e por fora. */
+.preview::after { border-radius: 0; }
+
 /* As luvas são mais largas do que os canos e cobrem só a faixa do aro. */
 .encaixe {
   grid-area: var(--linha) / var(--coluna);
@@ -112,7 +115,7 @@
 .preview {
   z-index: 1;
   border: 2px solid #76b6e9;
-  border-radius: var(--raio-externo);
+  border-radius: 0;
   padding: calc(var(--borda-interna) + 5px);
   overflow: hidden;
 }
