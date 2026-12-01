@@ -69,8 +69,9 @@
   background: radial-gradient(ellipse closest-side, #b0bec880, #8294a170 52%, transparent);
 }
 
-/* O aro contínuo cobre as pontas das barras. A máscara abre o centro da grade. */
-.divisorias::after {
+/* O mesmo aro metálico contorna a grade e o monitor. A máscara abre o centro. */
+.divisorias::after,
+.preview::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -84,6 +85,7 @@
     inset -3px -4px 5px #0c111ad9;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
+  pointer-events: none;
 }
 
 /* As luvas são mais largas do que os canos e cobrem só a faixa do aro. */
@@ -106,8 +108,36 @@
   height: calc(100% + 4px);
 }
 
-/* O monitor encobre as barras centrais da grade. */
-.preview { z-index: 1; }
+/* O monitor fica sobre as barras. Os encaixes alinham-se ao eixo central de cada lado. */
+.preview {
+  z-index: 1;
+  border: 2px solid #76b6e9;
+  border-radius: var(--raio-externo);
+  padding: calc(var(--borda-interna) + 5px);
+  overflow: hidden;
+}
+.encaixes-monitor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.encaixes-monitor .encaixe { position: absolute; }
+.encaixes-monitor .encaixe--vertical {
+  left: 50%;
+  width: calc(var(--intervalo) + 4px);
+  height: var(--borda-interna);
+  transform: translateX(-50%);
+}
+.encaixes-monitor .encaixe--horizontal {
+  top: 50%;
+  width: var(--borda-interna);
+  height: calc(var(--intervalo) + 4px);
+  transform: translateY(-50%);
+}
+.encaixe--superior { top: 0; }
+.encaixe--inferior { bottom: 0; }
+.encaixe--esquerdo { left: 0; }
+.encaixe--direito { right: 0; }
 
 /* Os quadrados usam contornos planos. O relevo fica nas divisórias da grade. */
 .stage {
