@@ -6,8 +6,15 @@ const posicoesDoPerimetro = [
 ];
 
 function iniciarSeletor(grade, nomes, mostrarPrevia) {
-  const botoes = nomes.map((nome, indice) => {
+  const paineisDecorativos = [];
+  const fases = nomes.flatMap((nome, indice) => {
     const [linha, coluna] = posicoesDoPerimetro[indice];
+    if (paineisDosCantos.has(indice)) {
+      const painel = criarPainelDoCanto(indice, linha, coluna);
+      paineisDecorativos.push(painel);
+      grade.append(painel.painel);
+      return [];
+    }
     const botao = document.createElement('button');
     const canvas = document.createElement('canvas');
     botao.type = 'button';
@@ -20,20 +27,22 @@ function iniciarSeletor(grade, nomes, mostrarPrevia) {
     desenharIcone(canvas, indice);
     botao.append(canvas);
     grade.append(botao);
-    return botao;
+    return [{botao, nome, indice, linha, coluna}];
   });
+  animarPaineisDosCantos(paineisDecorativos);
 
   function selecionar(indice) {
-    if (botoes[indice].hasAttribute('data-current')) return;
-    botoes.forEach((botao, posicao) => {
+    const fase = fases[indice];
+    if (fase.botao.hasAttribute('data-current')) return;
+    fases.forEach(({botao}, posicao) => {
       const ativo = posicao === indice;
       botao.toggleAttribute('data-current', ativo);
       botao.setAttribute('aria-pressed', String(ativo));
     });
-    mostrarPrevia(indice, nomes[indice]);
+    mostrarPrevia(fase.indice, fase.nome);
   }
 
-  botoes.forEach((botao, indice) => {
+  fases.forEach(({botao, linha, coluna}, indice) => {
     botao.addEventListener('click', () => selecionar(indice));
     botao.addEventListener('focus', () => selecionar(indice));
     botao.addEventListener('pointerenter', evento => {
@@ -42,17 +51,17 @@ function iniciarSeletor(grade, nomes, mostrarPrevia) {
 
     botao.addEventListener('keydown', evento => {
       const direcoes = {ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1]};
+      if (!Object.hasOwn(direcoes, evento.key)) return;
       const direcao = direcoes[evento.key];
-      if (!direcao || evento.altKey || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+      if (evento.altKey || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
       evento.preventDefault();
-      const [linha, coluna] = posicoesDoPerimetro[indice];
       const [deltaLinha, deltaColuna] = direcao;
       // Procura o próximo botão na mesma linha ou coluna, pulando o monitor.
       for (let passo = 1; passo < 4; passo++) {
-        const destino = posicoesDoPerimetro.findIndex(([l, c]) =>
-          l === linha + deltaLinha * passo && c === coluna + deltaColuna * passo);
+        const destino = fases.findIndex(fase =>
+          fase.linha === linha + deltaLinha * passo && fase.coluna === coluna + deltaColuna * passo);
         if (destino >= 0) {
-          botoes[destino].focus();
+          fases[destino].botao.focus();
           break;
         }
       }

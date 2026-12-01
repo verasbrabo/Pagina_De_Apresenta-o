@@ -45,3 +45,19 @@
 .controls { margin-top: .9rem; color: var(--muted); font-size: .875rem; line-height: 1.5; }
 @keyframes entrada { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pulso { 50% { transform: translateY(-3px); } }
+
+/* Os cantos são peças decorativas da grade. Cada canvas mantém o traço em pixels. */
+.painel-canto {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  background: radial-gradient(circle, #142b40, #081324 75%);
+  border: 2px solid #3c566e;
+}
+.painel-canto canvas {
+  width: 82%;
+  max-width: 84px;
+  height: auto;
+  image-rendering: pixelated;
+}

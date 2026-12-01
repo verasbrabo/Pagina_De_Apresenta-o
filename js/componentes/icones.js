@@ -16,18 +16,8 @@ const sprites = [
 const paleta = ['#142241', '#357ab7', '#89deff', '#ff9c54'];
 
 function desenharIcone(canvas, indice) {
-  const painel = paineisDosCantos.get(indice);
-  const tamanho = painel ? 24 : 16;
-  if (canvas.width !== tamanho) {
-    canvas.width = tamanho;
-    canvas.height = tamanho;
-  }
   const contexto = canvas.getContext('2d');
   contexto.clearRect(0, 0, canvas.width, canvas.height);
-  if (painel) {
-    desenharPainelDoCanto(contexto, painel);
-    return;
-  }
   for (const [x, y, largura, altura, cor] of sprites[indice]) {
     contexto.fillStyle = paleta[cor];
     contexto.fillRect(x, y, largura, altura);
