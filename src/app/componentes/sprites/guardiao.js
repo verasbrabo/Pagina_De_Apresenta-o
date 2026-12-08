@@ -1,5 +1,7 @@
+import { poligonoEmPixels } from '../poligono.js';
+
 // Guardião de Cobre em vista frontal, com ombreiras largas e um reator no peito.
-function desenharGuardiao(bloco, quadro) {
+export function desenharGuardiao(bloco, quadro) {
   const face = (cor, ...pontos) => poligonoEmPixels(bloco, cor, pontos);
 
   // O contorno escuro separa as placas de blindagem do fundo do seletor.

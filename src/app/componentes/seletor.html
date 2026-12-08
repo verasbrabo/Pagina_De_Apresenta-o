@@ -1,0 +1,55 @@
+<section class="console" aria-labelledby="console-title">
+    <h2 class="console-heading" id="console-title">Mapa do portfólio</h2>
+    <div class="stages">
+      <!-- Barras compartilhadas entre as células. O contorno externo é desenhado no CSS. -->
+      <div class="divisorias" aria-hidden="true">
+        <span class="barra--vertical" style="--coluna: 3"></span>
+        <span class="barra--vertical" style="--coluna: 5"></span>
+        <span class="barra--vertical" style="--coluna: 7"></span>
+        <span class="barra--horizontal" style="--linha: 3"></span>
+        <span class="barra--horizontal" style="--linha: 5"></span>
+        <span class="barra--horizontal" style="--linha: 7"></span>
+        <!-- Reflexos suaves nos encontros das barras internas. -->
+        <span class="reflexo-juncao" style="--linha: 3; --coluna: 3"></span>
+        <span class="reflexo-juncao" style="--linha: 3; --coluna: 5"></span>
+        <span class="reflexo-juncao" style="--linha: 3; --coluna: 7"></span>
+        <span class="reflexo-juncao" style="--linha: 5; --coluna: 3"></span>
+        <span class="reflexo-juncao" style="--linha: 5; --coluna: 5"></span>
+        <span class="reflexo-juncao" style="--linha: 5; --coluna: 7"></span>
+        <span class="reflexo-juncao" style="--linha: 7; --coluna: 3"></span>
+        <span class="reflexo-juncao" style="--linha: 7; --coluna: 5"></span>
+        <span class="reflexo-juncao" style="--linha: 7; --coluna: 7"></span>
+        <!-- Encaixes em relevo apenas nas pontas das divisórias. -->
+        <span class="encaixe encaixe--vertical" style="--linha: 1; --coluna: 3"></span>
+        <span class="encaixe encaixe--vertical" style="--linha: 9; --coluna: 3"></span>
+        <span class="encaixe encaixe--horizontal" style="--linha: 3; --coluna: 1"></span>
+        <span class="encaixe encaixe--horizontal" style="--linha: 3; --coluna: 9"></span>
+        <span class="encaixe encaixe--vertical" style="--linha: 1; --coluna: 5"></span>
+        <span class="encaixe encaixe--vertical" style="--linha: 9; --coluna: 5"></span>
+        <span class="encaixe encaixe--horizontal" style="--linha: 5; --coluna: 1"></span>
+        <span class="encaixe encaixe--horizontal" style="--linha: 5; --coluna: 9"></span>
+        <span class="encaixe encaixe--vertical" style="--linha: 1; --coluna: 7"></span>
+        <span class="encaixe encaixe--vertical" style="--linha: 9; --coluna: 7"></span>
+        <span class="encaixe encaixe--horizontal" style="--linha: 7; --coluna: 1"></span>
+        <span class="encaixe encaixe--horizontal" style="--linha: 7; --coluna: 9"></span>
+      </div>
+      <figure app-previa class="preview" [fase]="faseAtiva()"></figure>
+      @for (canto of cantos; track canto.indice) {
+        <div app-canto class="painel-canto" aria-hidden="true"
+          [indice]="canto.indice" [style.gridArea]="canto.area"></div>
+      }
+      @for (item of fases; track item.indice) {
+        <button #botao type="button" class="stage"
+          [class.stage--retrato]="item.fase.retratoAproximado"
+          [style.gridArea]="item.area" [style.--slot]="item.indice"
+          [attr.aria-label]="item.fase.secao + ' · ' + item.fase.chefe"
+          [attr.data-current]="faseAtiva() === item.fase ? '' : null"
+          [attr.aria-pressed]="faseAtiva() === item.fase"
+          (click)="selecionar(item.fase)" (focus)="selecionar(item.fase)"
+          (pointerenter)="apontar($event, item.fase)" (keydown)="navegar($event, item)">
+          <canvas [appRetrato]="item.fase" aria-hidden="true"></canvas>
+        </button>
+      }
+    </div>
+    <p class="controls">Use as setas ou escolha um chefe para ver a prévia.</p>
+  </section>

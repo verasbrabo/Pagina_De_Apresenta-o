@@ -1,5 +1,7 @@
+import { poligonoEmPixels } from '../poligono.js';
+
 // Morcego de Rádio. As asas de metal servem de antenas para os pulsos de contato.
-function desenharMorcego(bloco, quadro) {
+export function desenharMorcego(bloco, quadro) {
   const face = (cor, ...pontos) => poligonoEmPixels(bloco, cor, pontos);
   const batida = [0, 1, 2, 1, 0, -1][quadro % 6];
   const pulso = quadro % 3;

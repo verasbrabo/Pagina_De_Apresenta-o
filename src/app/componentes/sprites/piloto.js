@@ -1,5 +1,7 @@
+import { poligonoEmPixels } from '../poligono.js';
+
 // Desenho e animação do chefe piloto.
-function desenharPiloto(bloco, quadro) {
+export function desenharPiloto(bloco, quadro) {
   // Capacete inclinado em três quartos, com viseira e o C na proteção lateral.
   const face = (cor, ...pontos) => poligonoEmPixels(bloco, cor, pontos);
   face('sombra', 0,32, 0,24, 5,20, 3,14, 4,8, 9,2, 19,0, 26,2, 31,9, 30,16, 32,20, 29,26, 32,30, 32,32);

@@ -1,5 +1,7 @@
+import { poligonoEmPixels } from '../poligono.js';
+
 // Escalador de Trilhos. O casco de besouro sobe entre dois guias de aço.
-function desenharEscalador(bloco, quadro) {
+export function desenharEscalador(bloco, quadro) {
   const parada = Math.floor(quadro / 2) % 3;
   const elevacao = parada * 3;
 

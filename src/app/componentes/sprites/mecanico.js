@@ -1,5 +1,7 @@
+import { poligonoEmPixels } from '../poligono.js';
+
 // Mecânico Tríplice. Cada braço tem uma ferramenta e uma luz de atividade.
-function desenharMecanico(bloco, quadro) {
+export function desenharMecanico(bloco, quadro) {
   const face = (cor, ...pontos) => poligonoEmPixels(bloco, cor, pontos);
   const ativo = Math.floor(quadro / 4) % 3;
   const emMovimento = quadro % 4 > 0 && quadro % 4 < 3;

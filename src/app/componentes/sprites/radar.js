@@ -1,5 +1,7 @@
+import { escreverNoVisor, pincelDoVisor } from '../pincel-visor.js';
+
 // Radar octogonal com retícula, alvo e uma linha que gira em oito passos.
-function desenharRadar(contexto, quadro) {
+export function desenharRadar(contexto, quadro) {
   const bloco = pincelDoVisor(contexto);
   bloco('#7799b4', 8, 1, 16, 2);
   bloco('#526d8d', 5, 3, 22, 20);

@@ -1,5 +1,7 @@
+import { poligonoEmPixels } from '../poligono.js';
+
 // Arquivista Matricial. A impressora frontal fica entre duas esteiras largas.
-function desenharArquivista(bloco, quadro) {
+export function desenharArquivista(bloco, quadro) {
   const face = (cor, ...pontos) => poligonoEmPixels(bloco, cor, pontos);
 
   // Elos e cubos da esteira destacam a base mesmo no quadrado pequeno.

@@ -1,5 +1,12 @@
+export interface Fase {
+  secao: string;
+  chefe: string;
+  arte: string;
+  retratoAproximado?: boolean;
+}
+
 // A chave indica o quadrado no perímetro. Os quatro cantos ficam com os visores decorativos.
-const conteudoDasFases = new Map([
+export const conteudoDasFases = new Map<number, Fase>([
   [1, {secao: 'Sobre mim', chefe: 'Piloto C', arte: 'piloto', retratoAproximado: true}],
   [2, {secao: 'Projeto em destaque', chefe: 'Guardião de Cobre', arte: 'guardiao', retratoAproximado: true}],
   [4, {secao: 'Habilidades', chefe: 'Mecânico Tríplice', arte: 'mecanico', retratoAproximado: true}],

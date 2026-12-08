@@ -1,5 +1,7 @@
+import { poligonoEmPixels } from '../poligono.js';
+
 // Desenho e animação do chefe caranguejo.
-function desenharCaranguejo(bloco, quadro) {
+export function desenharCaranguejo(bloco, quadro) {
   // Articulações e pinças espelhadas deixam a silhueta legível de frente.
   const face = (cor, ...pontos) => poligonoEmPixels(bloco, cor, pontos);
   const abertura = [0, 0, 1, 2, 2, 1][quadro % 6];

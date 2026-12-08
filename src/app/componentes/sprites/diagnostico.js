@@ -1,5 +1,7 @@
+import { escreverNoVisor, pincelDoVisor } from '../pincel-visor.js';
+
 // Módulo vertical de diagnóstico com três medidores independentes.
-function desenharDiagnostico(contexto, quadro) {
+export function desenharDiagnostico(contexto, quadro) {
   const bloco = pincelDoVisor(contexto);
   bloco('#19263a', 7, 2, 22, 29);
   bloco('#6885a4', 5, 0, 22, 30);

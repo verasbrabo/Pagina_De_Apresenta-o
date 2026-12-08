@@ -1,5 +1,7 @@
+import { escreverNoVisor, pincelDoVisor } from '../pincel-visor.js';
+
 // Osciloscópio largo com uma grade e uma onda que percorre a tela.
-function desenharSinal(contexto, quadro) {
+export function desenharSinal(contexto, quadro) {
   const bloco = pincelDoVisor(contexto);
   bloco('#142638', 1, 6, 30, 22);
   bloco('#6c94a5', 0, 5, 30, 21);

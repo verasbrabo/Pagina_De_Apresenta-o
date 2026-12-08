@@ -1,5 +1,7 @@
+import { poligonoEmPixels } from '../poligono.js';
+
 // Protótipo de Uma Roda. A roda sustenta uma carcaça de teste com um lado aberto.
-function desenharPrototipo(bloco, quadro) {
+export function desenharPrototipo(bloco, quadro) {
   const face = (cor, ...pontos) => poligonoEmPixels(bloco, cor, pontos);
 
   // Pneu largo, aro de aço e uma marca no cubo para indicar o movimento.

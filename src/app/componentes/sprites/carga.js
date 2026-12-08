@@ -1,5 +1,7 @@
+import { escreverNoVisor, pincelDoVisor } from '../pincel-visor.js';
+
 // Bateria de cobre horizontal com terminal lateral e células de carga sequenciais.
-function desenharCarga(contexto, quadro) {
+export function desenharCarga(contexto, quadro) {
   const bloco = pincelDoVisor(contexto);
   bloco('#d49b73', 28, 12, 4, 8);
   bloco('#633c32', 29, 18, 3, 2);
