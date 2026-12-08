@@ -51,7 +51,13 @@
               "src/css/metal.css",
               "src/css/tunel.css"
             ],
-            "index": "src/index.html"
+            "index": "src/index.html",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ]
           },
           "configurations": {
             "production": {

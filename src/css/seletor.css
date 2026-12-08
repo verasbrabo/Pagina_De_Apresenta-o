@@ -92,3 +92,14 @@
   width: 94%;
   max-width: 100px;
 }
+
+/* O retrato ilustrado ocupa o interior do botão e preserva o contorno de seleção. */
+.stage-imagem {
+  display: block;
+  width: 94%;
+  max-width: 100px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
