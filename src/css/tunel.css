@@ -42,8 +42,8 @@
     1.65% 24%, 1.65% 76%, 14% 97.6%, 86% 97.6%, 98.35% 76%, 98.35% 24%,
     86% 2.4%, 14% 2.4%, 1.65% 24%, 0 23%);
   background:
-    repeating-linear-gradient(0deg, transparent 0 5px, #111b2d45 5px 6px),
-    linear-gradient(155deg, #354c64, #1d2b40 42%, #273950 72%, #121e30);
+    repeating-linear-gradient(0deg, transparent 0 5px, #27191d55 5px 6px),
+    linear-gradient(155deg, #79513b, #523027 29%, #704532 52%, #4a2d27 75%, #342326);
 }
 
 /* Os marcadores âmbar ficam embutidos nas duas laterais de cada arco. */
