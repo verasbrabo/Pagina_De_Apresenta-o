@@ -1,4 +1,4 @@
-import { desenharPiloto } from './sprites/piloto.js';
+import { desenharCaua } from './sprites/caua.js';
 import { desenharGuardiao } from './sprites/guardiao.js';
 import { desenharMecanico } from './sprites/mecanico.js';
 import { desenharEscalador } from './sprites/escalador.js';
@@ -11,11 +11,13 @@ import { desenharMorcego } from './sprites/morcego.js';
 const paletaDosChefes = {
   sombra: '#10182c', ferro: '#2e4560', azul: '#407dbc', luz: '#98dbf6',
   cobre: '#a75938', laranja: '#f49c54', brilho: '#ffdb9c', papel: '#c0d9da',
+  cabelo: '#2b2429', cabeloLuz: '#4c3c40', barba: '#684641',
+  peleSombra: '#a76850', pele: '#ce946b', peleLuz: '#e7b587',
 };
 
 // Liga cada arte da fase ao seu arquivo de sprite.
 const spritesDosChefes = {
-  piloto: desenharPiloto,
+  caua: desenharCaua,
   guardiao: desenharGuardiao,
   mecanico: desenharMecanico,
   escalador: desenharEscalador,
