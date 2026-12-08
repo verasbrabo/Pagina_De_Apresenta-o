@@ -48,7 +48,8 @@
               "src/css/base.css",
               "src/css/seletor.css",
               "src/css/previa.css",
-              "src/css/metal.css"
+              "src/css/metal.css",
+              "src/css/reator.css"
             ],
             "index": "src/index.html"
           },
