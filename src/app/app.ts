@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
+import { Abertura } from './componentes/abertura';
 import { Seletor } from './componentes/seletor';
 
 @Component({
   selector: 'app-root',
-  imports: [Seletor],
+  imports: [Abertura, Seletor],
   template: `
     <div class="tunel" aria-hidden="true">
       <div class="tunel-arco" style="--escala: .42; --opacidade: .38"></div>
@@ -12,11 +13,22 @@ import { Seletor } from './componentes/seletor';
       <div class="tunel-arco" style="--escala: .98; --opacidade: .86"></div>
       <div class="tunel-arco" style="--escala: 1.24; --opacidade: 1"></div>
     </div>
-    <main>
+    @if (exibirAbertura()) {
+      <app-abertura (encerrada)="fecharAbertura($event)" />
+    }
+    <main [attr.inert]="exibirAbertura() ? '' : null">
       <header>Cauã / Portfólio</header>
-      <div class="intro"><h1>Seleção de fases</h1></div>
+      <div class="intro"><h1 #tituloMapa tabindex="-1">Seleção de fases</h1></div>
       <app-seletor />
     </main>
   `,
 })
-export class App {}
+export class App {
+  protected readonly exibirAbertura = signal(true);
+  private readonly tituloMapa = viewChild.required<ElementRef<HTMLHeadingElement>>('tituloMapa');
+
+  protected fecharAbertura(pulada: boolean) {
+    this.exibirAbertura.set(false);
+    if (pulada) requestAnimationFrame(() => this.tituloMapa().nativeElement.focus());
+  }
+}
