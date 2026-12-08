@@ -1,0 +1,70 @@
+/* As emendas do túnel convergem no mesmo ponto que os arcos. */
+.tunel {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 52%, #050c18 4%, #0b1424 50%, transparent 85%),
+    conic-gradient(from -45deg at 50% 52%,
+      #152135 0deg 89deg, #354764 89deg 90deg,
+      #0d192b 90deg 179deg, #263953 179deg 180deg,
+      #111d30 180deg 269deg, #263953 269deg 270deg,
+      #0d192b 270deg 359deg, #354764 359deg);
+}
+
+.tunel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(from 0deg at 50% 52%,
+    transparent 0deg 21deg, #758da51a 21deg 21.25deg, #00091445 21.25deg 22.5deg);
+  mask-image: radial-gradient(ellipse at 50% 52%, transparent 15%, #000 70%);
+}
+
+/* A abertura vazada e os cantos chanfrados formam cinco arcos em perspectiva. */
+.tunel-arco {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: clamp(420px, 89vw, 1440px);
+  height: max(680px, 86vh);
+  transform: translate(-50%, -50%) scale(var(--escala));
+  opacity: var(--opacidade);
+}
+
+.tunel-arco::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(evenodd,
+    0 23%, 13% 0, 87% 0, 100% 23%, 100% 77%, 87% 100%, 13% 100%, 0 77%, 0 23%,
+    1.65% 24%, 1.65% 76%, 14% 97.6%, 86% 97.6%, 98.35% 76%, 98.35% 24%,
+    86% 2.4%, 14% 2.4%, 1.65% 24%, 0 23%);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 5px, #111b2d45 5px 6px),
+    linear-gradient(155deg, #354c64, #1d2b40 42%, #273950 72%, #121e30);
+}
+
+/* Os marcadores âmbar ficam embutidos nas duas laterais de cada arco. */
+.tunel-arco::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#ffcc89 0 20%, #bd6b3e 20% 76%, #693a2d 76%) 1.8% 37% / 12px 5px no-repeat,
+    linear-gradient(#ffcc89 0 20%, #bd6b3e 20% 76%, #693a2d 76%) 98.2% 37% / 12px 5px no-repeat,
+    linear-gradient(#eaa375, #6b3a32) 1.8% 64% / 12px 3px no-repeat,
+    linear-gradient(#eaa375, #6b3a32) 98.2% 64% / 12px 3px no-repeat;
+  filter: drop-shadow(0 0 5px #e2784e7a);
+}
+
+@media (max-width: 620px) {
+  .tunel-arco {
+    width: max(340px, 94vw);
+    height: max(620px, 82vh);
+  }
+  .tunel-arco:nth-child(1),
+  .tunel-arco:nth-child(3) { display: none; }
+  .tunel-arco::after { opacity: .52; }
+}

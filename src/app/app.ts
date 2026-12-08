@@ -5,15 +5,12 @@ import { Seletor } from './componentes/seletor';
   selector: 'app-root',
   imports: [Seletor],
   template: `
-    <div class="reator" aria-hidden="true">
-      <div class="reator-lateral">
-        <i class="reator-cano"></i>
-        <i class="reator-camara"></i>
-      </div>
-      <div class="reator-lateral reator-lateral--direita">
-        <i class="reator-cano"></i>
-        <i class="reator-camara"></i>
-      </div>
+    <div class="tunel" aria-hidden="true">
+      <div class="tunel-arco" style="--escala: .42; --opacidade: .38"></div>
+      <div class="tunel-arco" style="--escala: .57; --opacidade: .5"></div>
+      <div class="tunel-arco" style="--escala: .75; --opacidade: .7"></div>
+      <div class="tunel-arco" style="--escala: .98; --opacidade: .86"></div>
+      <div class="tunel-arco" style="--escala: 1.24; --opacidade: 1"></div>
     </div>
     <main>
       <header>Cauã / Portfólio</header>
