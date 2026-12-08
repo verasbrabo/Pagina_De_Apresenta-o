@@ -41,5 +41,5 @@ export function desenharChefe(canvas, fase, quadro = 0, retrato = false) {
   spritesDosChefes[fase.arte]((cor, x, y, largura, altura) => {
     contexto.fillStyle = paletaDosChefes[cor];
     contexto.fillRect(x - deslocamento, y - deslocamento, largura, altura);
-  }, quadro);
+  }, quadro, retrato);
 }
