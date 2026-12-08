@@ -1,48 +1,50 @@
 import { poligonoEmPixels } from '../poligono.js';
 
-// Retrato ampliado do botão, com o rosto levemente voltado para a direita.
+// Retrato em três quartos. O ombro mais próximo conduz o olhar para o rosto.
 function desenharRetrato(bloco) {
   const forma = (cor, ...pontos) => poligonoEmPixels(bloco, cor, pontos);
 
-  // Gola e ombreiras de um traje azul com um pequeno emblema de cobre.
-  forma('sombra', 0,32, 1,28, 6,25, 11,24, 12,21, 21,21, 23,25, 28,26, 31,29, 32,32);
-  forma('ferro', 1,32, 3,28, 9,25, 14,25, 19,26, 22,25, 28,27, 31,32);
-  forma('azul', 1,32, 4,28, 9,26, 13,28, 11,32);
-  forma('azul', 22,26, 28,28, 31,32, 25,32);
-  forma('luz', 3,30, 5,28, 9,27, 10,28, 6,30);
-  forma('sombra', 10,25, 14,24, 21,24, 23,27, 20,30, 14,30);
-  forma('peleSombra', 12,22, 21,22, 21,26, 18,28, 15,28, 12,26);
-  bloco('laranja', 23, 29, 3, 2);
-  bloco('cobre', 22, 30, 1, 2);
+  // A gola escura separa o rosto do traje, com luz fria no ombro da frente.
+  forma('sombra', 0,32, 0,27, 5,23, 11,21, 19,22, 23,25, 29,28, 32,32);
+  forma('ferro', 1,32, 2,27, 8,24, 13,23, 19,24, 24,27, 28,30, 29,32);
+  forma('azul', 1,32, 2,28, 7,25, 12,24, 16,28, 12,32);
+  forma('luz', 2,30, 4,27, 8,25, 11,25, 9,27, 5,28);
+  forma('cobre', 22,26, 27,28, 29,32, 23,32, 21,29);
+  bloco('laranja', 23, 27, 3, 1);
+  forma('peleSombra', 12,20, 21,20, 21,24, 18,28, 14,27, 11,24);
 
-  // Cabelo escuro com volume no topo. A faixa lateral acompanha o rosto.
-  forma('sombra', 6,15, 5,10, 6,6, 9,3, 13,2, 16,0, 22,1, 26,3, 28,7, 28,14, 27,19, 24,24, 21,27, 13,27, 9,23, 7,20);
-  forma('cabelo', 6,13, 6,8, 8,5, 12,4, 16,1, 22,1, 26,3, 27,7, 26,13);
-  forma('cabeloLuz', 7,8, 9,6, 13,5, 16,2, 21,2, 23,3, 18,4, 14,6, 10,7);
-  forma('cabelo', 20,3, 25,4, 27,7, 26,10, 24,7, 22,6);
+  // O lado próximo é mais largo. O contorno de nariz e queixo avança à direita.
+  forma('sombra', 5,15, 5,8, 8,4, 12,3, 16,1, 23,1, 27,4, 29,9,
+    28,14, 30,17, 28,19, 28,22, 24,26, 20,27, 14,25, 9,22, 6,20);
+  forma('peleSombra', 8,13, 10,9, 16,7, 22,6, 26,8, 27,11, 27,15,
+    29,17, 27,18, 27,22, 24,25, 20,26, 15,24, 10,20, 8,19);
+  forma('pele', 12,12, 15,9, 21,7, 25,8, 26,11, 26,15, 28,17, 26,18,
+    26,22, 23,24, 19,24, 15,22, 12,18);
+  forma('peleLuz', 15,10, 20,8, 24,8, 25,11, 20,12, 16,13);
+  forma('peleLuz', 24,14, 26,15, 27,17, 25,17, 24,16);
+  forma('peleLuz', 15,17, 19,16, 22,18, 20,20, 16,19);
+  forma('pele', 8,15, 10,15, 11,18, 10,20, 8,19, 7,17);
+  bloco('peleSombra', 9, 17, 1, 2);
 
-  // Tom de pele iluminado à direita, com sombra na mandíbula e no nariz.
-  forma('peleSombra', 7,14, 8,10, 12,8, 16,6, 21,6, 24,8, 26,11, 26,15, 27,16, 26,20, 23,24, 20,26, 15,26, 11,24, 8,21);
-  forma('pele', 9,14, 9,11, 13,9, 17,7, 21,7, 24,9, 25,12, 25,19, 22,24, 19,25, 14,25, 11,23, 9,19);
-  forma('peleLuz', 14,10, 17,8, 21,8, 23,10, 23,12, 19,12, 17,14, 15,12);
-  forma('peleLuz', 21,17, 24,16, 24,19, 22,21, 20,21);
-  bloco('peleSombra', 16, 15, 1, 3);
-  bloco('peleLuz', 17, 16, 2, 2);
-  bloco('peleSombra', 17, 18, 3, 1);
+  // A mecha sobe no topo e cai junto à têmpora mais próxima.
+  forma('cabelo', 6,15, 6,9, 9,5, 13,4, 17,2, 23,2, 27,4, 28,8,
+    26,11, 24,7, 20,7, 16,9, 13,9, 11,12, 11,16, 9,14);
+  forma('cabeloLuz', 7,10, 10,6, 14,5, 18,3, 23,3, 25,4, 19,4, 14,7, 11,8);
+  forma('cabeloLuz', 18,6, 22,5, 25,6, 24,7, 20,7);
 
-  // Sobrancelhas marcadas, piscada curta, bigode e barba rala no queixo.
-  bloco('cabelo', 10, 13, 4, 1);
-  bloco('cabelo', 20, 12, 4, 1);
-  bloco('papel', 11, 14, 4, 2);
-  bloco('papel', 20, 13, 4, 2);
-  bloco('cabelo', 13, 14, 2, 2);
-  bloco('cabelo', 22, 13, 1, 2);
-  bloco('barba', 12, 20, 4, 1);
-  bloco('barba', 19, 19, 3, 1);
-  bloco('barba', 20, 20, 3, 1);
-  bloco('peleSombra', 14, 21, 7, 1);
-  bloco('peleLuz', 15, 22, 5, 1);
-  forma('barba', 11,23, 14,25, 19,25, 22,23, 22,25, 19,27, 15,27, 12,25);
+  // Sobrancelhas e olhos em perspectiva. A barba curva pela mandíbula.
+  forma('cabelo', 14,14, 16,13, 20,13, 20,14, 16,15);
+  bloco('cabelo', 24, 12, 2, 1);
+  bloco('papel', 16, 15, 4, 1);
+  bloco('cabelo', 18, 15, 2, 2);
+  bloco('papel', 24, 14, 2, 1);
+  bloco('cabelo', 25, 14, 1, 1);
+  bloco('peleSombra', 24, 17, 2, 1);
+  bloco('barba', 21, 19, 2, 1);
+  bloco('barba', 24, 19, 2, 1);
+  bloco('peleSombra', 21, 21, 4, 1);
+  bloco('peleLuz', 22, 22, 2, 1);
+  forma('barba', 13,21, 16,23, 20,25, 24,24, 27,22, 24,26, 20,27, 16,25);
 }
 
 // A prévia usa um sprite inteiro. O botão mantém o rosto em primeiro plano.
