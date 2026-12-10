@@ -1,4 +1,4 @@
-import { Component, ElementRef, signal, viewChildren } from '@angular/core';
+import { Component, ElementRef, output, signal, viewChildren } from '@angular/core';
 import { conteudoDasFases, Fase } from '../../conteudo';
 import { Canto, desenhosDosCantos } from '../canto';
 import { Previa } from '../previa';
@@ -20,6 +20,7 @@ const direcoes = new Map([
   templateUrl: './seletor.html',
 })
 export class Seletor {
+  readonly faseEscolhida = output<Fase>();
   protected readonly cantos = posicoes.filter(p => desenhosDosCantos.has(p.indice));
   protected readonly fases = posicoes.flatMap(p => {
     const fase = conteudoDasFases.get(p.indice);
@@ -30,6 +31,16 @@ export class Seletor {
 
   protected selecionar(fase: Fase) {
     this.faseAtiva.set(fase);
+  }
+
+  protected abrir(fase: Fase) {
+    this.selecionar(fase);
+    this.faseEscolhida.emit(fase);
+  }
+
+  focarFase(fase: Fase) {
+    const indice = this.fases.findIndex(item => item.fase === fase);
+    this.botoes()[indice]?.nativeElement.focus();
   }
 
   protected apontar(evento: PointerEvent, fase: Fase) {

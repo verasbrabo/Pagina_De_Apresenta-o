@@ -45,7 +45,7 @@
           [attr.aria-label]="item.fase.secao + ' · ' + item.fase.chefe"
           [attr.data-current]="faseAtiva() === item.fase ? '' : null"
           [attr.aria-pressed]="faseAtiva() === item.fase"
-          (click)="selecionar(item.fase)" (focus)="selecionar(item.fase)"
+          (click)="abrir(item.fase)" (focus)="selecionar(item.fase)"
           (pointerenter)="apontar($event, item.fase)" (keydown)="navegar($event, item)">
           @if (item.fase.imagemDoRetrato; as imagem) {
             <img class="stage-imagem" [src]="imagem" alt="" width="100" height="100">
