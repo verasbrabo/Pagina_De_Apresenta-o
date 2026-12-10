@@ -1,6 +1,6 @@
 import { Component, ElementRef, signal, viewChild } from '@angular/core';
-import { Abertura } from './componentes/abertura';
-import { Seletor } from './componentes/seletor';
+import { Abertura } from './componentes/abertura/abertura';
+import { Seletor } from './componentes/seletor/seletor';
 
 @Component({
   selector: 'app-root',

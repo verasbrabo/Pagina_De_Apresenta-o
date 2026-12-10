@@ -1,8 +1,8 @@
 import { Component, ElementRef, signal, viewChildren } from '@angular/core';
-import { conteudoDasFases, Fase } from '../conteudo';
-import { Canto, desenhosDosCantos } from './canto';
-import { Previa } from './previa';
-import { Retrato } from './retrato';
+import { conteudoDasFases, Fase } from '../../conteudo';
+import { Canto, desenhosDosCantos } from '../canto';
+import { Previa } from '../previa';
+import { Retrato } from '../retrato';
 
 const posicoes = [
   [1, 1], [1, 2], [1, 3], [1, 4],

@@ -46,7 +46,7 @@
             "tsConfig": "tsconfig.app.json",
             "styles": [
               "src/css/base.css",
-              "src/css/seletor.css",
+              "src/app/componentes/seletor/seletor.css",
               "src/css/previa.css",
               "src/css/metal.css",
               "src/css/tunel.css"
