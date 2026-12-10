@@ -1,0 +1,23 @@
+.projetos-console { width: 100%; margin-block: 0; }
+.projetos-grade {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.4rem, 1.4vw, .85rem);
+}
+.projeto-cartao {
+  align-content: center;
+  gap: .75rem;
+  min-height: 10rem;
+  padding: .8rem .4rem;
+  text-align: center;
+  cursor: default;
+  animation: none;
+}
+.projeto-cartao canvas { max-width: 5rem; width: 75%; }
+.projeto-cartao h3 { margin: 0; color: #ffba83; font-size: 1rem; }
+.projeto-cartao a { color: #b3ddff; text-underline-offset: .2em; }
+
+@media (max-width: 650px) {
+  .projetos-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projeto-cartao { min-height: 8rem; }
+}

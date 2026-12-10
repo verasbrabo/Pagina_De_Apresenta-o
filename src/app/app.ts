@@ -3,13 +3,13 @@ import { Component, ElementRef, inject, signal, viewChild } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { Abertura } from './componentes/abertura/abertura';
-import { Secao } from './componentes/secao/secao';
+import { Secoes } from './componentes/secoes/secoes';
 import { Fase } from './conteudo';
 import { Seletor } from './componentes/seletor/seletor';
 
 @Component({
   selector: 'app-root',
-  imports: [Abertura, Seletor, Secao],
+  imports: [Abertura, Seletor, Secoes],
   template: `
     <div class="tunel" aria-hidden="true">
       <div class="tunel-arco" style="--escala: .42; --opacidade: .38"></div>
@@ -23,24 +23,21 @@ import { Seletor } from './componentes/seletor/seletor';
     }
     <main [attr.inert]="exibirAbertura() ? '' : null">
       <header>Cauã / Portfólio</header>
-      <div [hidden]="secaoAberta() !== null">
+      <div>
         <div class="intro"><h1 #tituloMapa tabindex="-1">Seleção de fases</h1></div>
         <app-seletor #seletor (faseEscolhida)="abrirSecao($event)" />
       </div>
-      @if (secaoAberta(); as fase) {
-        <app-secao #secao [fase]="fase" (voltar)="voltarAoMapa()" />
-      }
+      <app-secoes #secoes (voltar)="voltarAoMapa()" />
     </main>
   `,
 })
 export class App {
   protected readonly exibirAbertura = signal(true);
-  protected readonly secaoAberta = signal<Fase | null>(null);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
   private faseDaRota: Fase | null = null;
   private readonly seletor = viewChild.required<Seletor>('seletor');
-  private readonly secao = viewChild<Secao>('secao');
+  private readonly secoes = viewChild.required<Secoes>('secoes');
   private readonly tituloMapa = viewChild.required<ElementRef<HTMLHeadingElement>>('tituloMapa');
 
   constructor() {
@@ -51,6 +48,10 @@ export class App {
 
   protected abrirSecao(fase: Fase) {
     if (this.exibirAbertura()) return;
+    if (this.faseDaRota === fase) {
+      this.exibirAbertura.set(true);
+      return;
+    }
     void this.router.navigate(['/secao', fase.rota], {
       info: 'mapa',
       state: { veioDoMapa: true },
@@ -64,10 +65,12 @@ export class App {
     this.faseDaRota = fase;
 
     if (!fase) {
-      this.secaoAberta.set(null);
       if (anterior) {
         this.exibirAbertura.set(false);
-        requestAnimationFrame(() => this.seletor().focarFase(anterior));
+        requestAnimationFrame(() => {
+          this.focarMapa();
+          this.seletor().focarFase(anterior);
+        });
       }
       return;
     }
@@ -84,16 +87,26 @@ export class App {
     if (this.faseDaRota) {
       this.mostrarSecao(this.faseDaRota);
     } else if (pulada) {
-      requestAnimationFrame(() => this.tituloMapa().nativeElement.focus());
+      requestAnimationFrame(() => this.focarMapa());
     }
   }
 
   private mostrarSecao(fase: Fase) {
-    this.secaoAberta.set(fase);
-    requestAnimationFrame(() => this.secao()?.focarTitulo());
+    requestAnimationFrame(() => {
+      if (this.faseDaRota === fase) this.secoes().mostrar(fase.rota);
+    });
+  }
+
+  private focarMapa() {
+    this.tituloMapa().nativeElement.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   protected voltarAoMapa() {
+    if (!this.faseDaRota) {
+      this.focarMapa();
+      return;
+    }
     const estado = this.location.getState() as { veioDoMapa?: boolean } | null;
     if (estado?.veioDoMapa === true) {
       this.location.back();

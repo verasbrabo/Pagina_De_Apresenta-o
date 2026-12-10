@@ -1,0 +1,20 @@
+.destaque-markdown {
+  color: #c8dbed;
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.destaque-markdown p { margin-block: .6rem 1rem; }
+.destaque-markdown img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  margin: .65rem .55rem .65rem 0;
+  border: 1px solid #506981;
+}
+.destaque-markdown pre {
+  overflow: auto;
+  padding: 1rem;
+  background: #101e30;
+}
+.destaque-markdown a { color: #96cbff; }

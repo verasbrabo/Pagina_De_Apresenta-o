@@ -1,0 +1,22 @@
+@for (fase of fases; track fase.rota) {
+  <section class="secao" [class.sobre]="fase.rota === 'sobre-mim'"
+    [attr.id]="fase.rota" [attr.aria-labelledby]="'titulo-' + fase.rota">
+    <div class="secao-conteudo">
+      <h2 #destino tabindex="-1" [attr.data-rota]="fase.rota" [attr.id]="'titulo-' + fase.rota">
+        {{ fase.rota === 'sobre-mim' ? nomeCompleto : fase.secao }}
+      </h2>
+      @switch (fase.rota) {
+        @case ('sobre-mim') {
+          <p>Sou o Cauã. Gosto de desenvolver interfaces que juntam código, design e movimento. Este portfólio reúne meus projetos e experimentos com uma estética de jogo de 16 bits.</p>
+        }
+        @case ('destaque') { <app-destaque /> }
+        @case ('projetos') { <app-projetos /> }
+      }
+      <button class="voltar" type="button" (click)="voltar.emit()">Voltar ao mapa</button>
+    </div>
+    @if (fase.rota === 'sobre-mim') {
+      <img class="sobre-arte" src="portfolio/caua-e-gato.png" alt="Cauã em pixel art com traje azul e um gato preto"
+        width="1122" height="1402" decoding="async">
+    }
+  </section>
+}
