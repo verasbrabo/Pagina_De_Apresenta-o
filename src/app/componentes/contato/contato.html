@@ -1,0 +1,52 @@
+<!-- Mantém os canais diretos disponíveis mesmo sem um cliente de e-mail configurado. -->
+<div class="canais">
+  <svg viewBox="0 0 48 32" aria-hidden="true" shape-rendering="crispEdges">
+    <path fill="#369ddf" d="M8 3h36v3h3v22h-3v2H8v-2H6V6h2z"/>
+    <path fill="#122c4c" d="M9 7h35v19H9z"/>
+    <path fill="#a4eeff" d="M8 3h36v3h-4v3h-4v3h-4v3h-4v3h-4v-3h-4v-3h-4V9h-4V6H8z"/>
+    <path fill="#2777b7" d="M14 6h24v2h-4v3h-4v2h-8v-2h-4V8h-4z"/>
+    <path fill="#ffac60" d="M24 12h5v2h2v5h-2v2h-5v-2h-2v-5h2zM0 12h11v2H0zm3 5h11v2H3zm-2 5h10v2H1z"/>
+  </svg>
+  <p>Quer conversar sobre uma vaga de estágio ou sobre algum dos meus projetos? Escreva para mim.</p>
+  <nav aria-label="Contato profissional">
+    <a [href]="'mailto:' + perfil.email">{{ perfil.email }}</a>
+    <a [href]="perfil.linkedin">LinkedIn ↗</a>
+    <a [href]="perfil.github">GitHub ↗</a>
+  </nav>
+</div>
+
+<form (submit)="enviar($event)" (input)="editar($event)" aria-labelledby="titulo-contato">
+  <fieldset [disabled]="estado() === 'enviando'">
+    <legend>Nova mensagem</legend>
+    <div class="remetente">
+      <label>Nome
+        <input name="nome" autocomplete="name" placeholder="Seu nome" maxlength="80" required>
+      </label>
+      <label>E-mail
+        <input name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" maxlength="254" required>
+      </label>
+    </div>
+    <label>Assunto
+      <input name="assunto" placeholder="Sobre o que vamos conversar?" maxlength="120" required>
+    </label>
+    <label>Mensagem
+      <textarea name="mensagem" placeholder="Escreva sua mensagem aqui…" rows="5" maxlength="2000" required></textarea>
+    </label>
+    @if (!envioDireto) {
+      <p class="aviso">O botão abre seu aplicativo de e-mail. Confirme o envio por lá.</p>
+    }
+    <button type="submit">{{ estado() === 'enviando' ? 'Enviando…' : 'Enviar mensagem' }} <span aria-hidden="true">➜</span></button>
+  </fieldset>
+  <div role="status" aria-live="polite">
+    @switch (estado()) {
+      @case ('rascunho') {
+        <p>Se o aplicativo não abriu, copie sua mensagem e envie para {{ perfil.email }}.</p>
+      }
+      @case ('enviada') { <p>Mensagem enviada. Obrigado pelo contato!</p> }
+      @case ('erro') {
+        <p>Não foi possível confirmar o envio. Tente novamente ou
+          <a [href]="alternativa()">abra a mensagem no seu e-mail</a>.</p>
+      }
+    }
+  </div>
+</form>

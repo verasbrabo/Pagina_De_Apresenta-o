@@ -1,6 +1,6 @@
 <!-- Cada destino do seletor tem um título focável na mesma página de conteúdo. -->
 @for (fase of fases; track fase.rota; let i = $index) {
-  <section class="secao" [class.sobre]="fase.rota === 'sobre-mim'"
+  <section appMoldura class="secao" [class.sobre]="fase.rota === 'sobre-mim'"
     [attr.id]="fase.rota" [attr.aria-labelledby]="'titulo-' + fase.rota">
     <div class="barra">
       <span>0{{ i + 1 }} / 08 · {{ fase.rota === 'sobre-mim' ? fase.secao : fase.chefe }}</span>
@@ -53,14 +53,7 @@
           <p>Estudante de Análise e Desenvolvimento de Sistemas na Fatec São Caetano do Sul, com experiência acadêmica em APIs Java, aplicativos Flutter e bancos de dados relacionais. Inglês intermediário.</p>
           <a class="baixar" [href]="perfil.curriculo" download="Curriculo-Caua-Veras-Pereira.pdf">↓ Baixar currículo (PDF)</a>
         }
-        @case ('contato') {
-          <p>Quer conversar sobre uma vaga de estágio ou sobre algum dos projetos? Escreva para mim ou me encontre nas redes.</p>
-          <nav aria-label="Contato profissional">
-            <a [href]="'mailto:' + perfil.email">{{ perfil.email }}</a>
-            <a [href]="perfil.linkedin">LinkedIn ↗</a>
-            <a [href]="perfil.github">GitHub ↗</a>
-          </nav>
-        }
+        @case ('contato') { <app-contato /> }
       }
     </div>
     @if (fase.rota === 'sobre-mim') {

@@ -2,6 +2,8 @@ import { Component, ElementRef, output, viewChildren } from '@angular/core';
 import { conteudoDasFases } from '../../conteudo';
 import { perfil, habilidades, trajetoria, experimentos } from '../../perfil';
 import { Destaque } from '../destaque/destaque';
+import { Contato } from '../contato/contato';
+import { Moldura } from '../moldura/moldura';
 import { Projetos } from '../projetos/projetos';
 
 function ordemNaPagina(rota: string) {
@@ -12,7 +14,7 @@ function ordemNaPagina(rota: string) {
 // Organiza as oito seções e move o foco para o destino indicado pelo seletor.
 @Component({
   selector: 'app-secoes',
-  imports: [Destaque, Projetos],
+  imports: [Contato, Destaque, Moldura, Projetos],
   templateUrl: './secoes.html',
   styleUrl: './secoes.css',
 })

@@ -1,0 +1,70 @@
+/* A âncora mantém a posição mesmo quando o painel se eleva. */
+:host {
+  display: block;
+  --espaco: clamp(1rem, 4vw, 3rem);
+  margin: clamp(1.5rem, 4vw, 3rem) auto 0;
+  max-width: 68rem;
+  scroll-margin-top: 1rem;
+  color: #e0edf9;
+  overflow-wrap: anywhere;
+}
+.painel {
+  position: relative;
+  padding: 0 var(--espaco) var(--espaco);
+  background: #0b1728;
+  border: 1px solid #56bfff;
+  box-shadow: 0 7px #04122a, inset 0 0 22px #038cff18, 0 0 7px #21aaff66;
+  transition: transform .3s ease-out, border-color .25s, box-shadow .25s;
+}
+:host(.sobre) .painel {
+  display: grid;
+  grid-template-columns: 1.12fr .88fr;
+  align-items: center;
+  column-gap: 1rem;
+  background: radial-gradient(ellipse at 75% 55%, #2d4567, transparent 46%),
+    linear-gradient(130deg, #100e1c, #172740 72%, #2f232c);
+}
+
+/* Luz difusa e encaixes de cobre nos quatro cantos. */
+.painel::before, .painel::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.painel::before {
+  inset: 0;
+  box-shadow: 0 0 20px #168bff88, inset 0 0 12px #168bff33;
+  opacity: .45;
+  animation: pulso-neon 3.2s ease-in-out infinite alternate;
+}
+@keyframes pulso-neon { to { opacity: .9; } }
+.painel::after {
+  inset: -2px;
+  --cobre: linear-gradient(#ffb068 0 0);
+  background:
+    var(--cobre) left top, var(--cobre) right top,
+    var(--cobre) left bottom, var(--cobre) right bottom,
+    var(--cobre) left top, var(--cobre) right top,
+    var(--cobre) left bottom, var(--cobre) right bottom;
+  background-size: 28px 3px, 28px 3px, 28px 3px, 28px 3px, 3px 16px, 3px 16px, 3px 16px, 3px 16px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 4px #ff742f);
+}
+:host(:hover) .painel, :host(:has(a:focus-visible, button:focus-visible, input:focus, textarea:focus)) .painel {
+  border-color: #a8f1ff;
+  box-shadow: 0 10px #04122a, inset 0 0 20px #0095ff25, 0 0 9px #28ceff, 0 0 26px #147dff88;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :host(.com-mouse:hover) .painel {
+    transform: translateY(-6px) perspective(1600px) rotateX(var(--giro-x, 0deg)) rotateY(var(--giro-y, 0deg));
+    transition-duration: .18s;
+  }
+  /* Mantém os campos parados durante a digitação e a seleção de texto. */
+  :host(.com-mouse:hover) .painel:has(input:focus, textarea:focus) { transform: translateY(-6px); }
+}
+@media (max-width: 700px) {
+  :host(.sobre) .painel { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .painel { transition: none; }
+}
