@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 36" shape-rendering="crispEdges">
+  <!-- Horizonte e reflexo do sol na água. -->
+  <path fill="#37569a" d="M0 0h240v36H0z"/>
+  <path fill="#9b6493" d="M0 6h240v16H0z"/>
+  <path fill="#ed7864" d="M0 12h240v9H0z"/>
+  <path fill="#ffb060" d="M0 16h240v5H0z"/>
+  <path fill="#ffe695" d="M146 7h8v1h2v2h2v2h1v9h-18v-9h1v-2h2V8h2z"/>
+  <path fill="#ffc579" d="M121 14h28v1h-28zm34 3h14v1h-14zM64 11h14V9h15v2h6v1H64zm127-3h12V6h10v2h8v1h-30z"/>
+  <path fill="#214782" d="M0 20h240v16H0z"/>
+  <path fill="#4899bb" d="M0 20h240v1H0zm9 3h17v1H9zm22 2h33v1H31zm44-3h50v1H75zm-5 6h19v1H70zm48-3h14v1h-14zm49-2h37v1h-37zm13 4h12v1h-12z"/>
+  <path fill="#ffb967" d="M140 20h20v1h-20zm-4 2h17v1h-17zm8 2h18v1h-18zm-9 3h18v1h-18z"/>
+  <path fill="#ffd492" d="M0 27h42v2h39v2h74v-2h36v-2h49v9H0z"/>
+  <path fill="#e28252" d="M0 29h42v2h39v2h74v-2h36v-2h49v7H0z"/>
+  <!-- Quiosque e guarda-sóis na areia. -->
+  <path fill="#131c39" d="M9 15h4v-3h5V9h19v3h5v3h4v4h-4v10h5v2H7v-2h5V19H9zm7 4v5h22v-5z"/>
+  <path fill="#ffa14b" d="M14 15h4v-3h19v3h5v2H14zm2 10h22v1H16z"/>
+  <path fill="#fff2c4" d="M22 12h4v5h-5v-2h1zm8 0h4v3h1v2h-5z"/>
+  <path fill="#172344" d="M96 25h3v-2h4v-2h9v2h4v2h3v2h-11v6h-2v-6H96zm90-3h4v-2h4v-2h11v2h5v2h4v3h-13v7h-2v-7h-13zm-12 8h8v1h-8zm42 2h10v1h-10z"/>
+  <path fill="#61cfff" d="M192 22h4v-2h7v2h4v1h-15zm-91 3h3v-2h6v2h3v1h-12z"/>
+</svg>

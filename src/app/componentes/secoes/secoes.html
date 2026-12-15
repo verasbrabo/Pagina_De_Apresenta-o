@@ -1,18 +1,67 @@
-@for (fase of fases; track fase.rota) {
+<!-- Cada destino do seletor tem um título focável na mesma página de conteúdo. -->
+@for (fase of fases; track fase.rota; let i = $index) {
   <section class="secao" [class.sobre]="fase.rota === 'sobre-mim'"
     [attr.id]="fase.rota" [attr.aria-labelledby]="'titulo-' + fase.rota">
+    <div class="barra">
+      <span>0{{ i + 1 }} / 08 · {{ fase.rota === 'sobre-mim' ? fase.secao : fase.chefe }}</span>
+      <button class="voltar" type="button" (click)="voltar.emit()">← Voltar ao mapa</button>
+    </div>
     <div class="secao-conteudo">
       <h2 #destino tabindex="-1" [attr.data-rota]="fase.rota" [attr.id]="'titulo-' + fase.rota">
-        {{ fase.rota === 'sobre-mim' ? nomeCompleto : fase.secao }}
+        {{ fase.rota === 'sobre-mim' ? perfil.nome : fase.secao }}
       </h2>
       @switch (fase.rota) {
         @case ('sobre-mim') {
-          <p>Sou o Cauã. Gosto de desenvolver interfaces que juntam código, design e movimento. Este portfólio reúne meus projetos e experimentos com uma estética de jogo de 16 bits.</p>
+          @for (paragrafo of perfil.sobre; track paragrafo) { <p>{{ paragrafo }}</p> }
         }
         @case ('destaque') { <app-destaque /> }
         @case ('projetos') { <app-projetos /> }
+        @case ('habilidades') {
+          <dl class="habilidades">
+            @for (grupo of habilidades; track grupo.area) {
+              <div>
+                <dt>{{ grupo.area }}</dt>
+                @for (item of grupo.itens; track item) { <dd>{{ item }}</dd> }
+              </div>
+            }
+          </dl>
+        }
+        @case ('trajetoria') {
+          <ol class="linha">
+            @for (marco of trajetoria; track marco.titulo) {
+              <li>
+                <b>{{ marco.periodo }}</b>
+                <div><h3>{{ marco.titulo }}</h3><p>{{ marco.texto }}</p></div>
+              </li>
+            }
+          </ol>
+        }
+        @case ('laboratorio') {
+          <div class="estudos">
+            @for (estudo of experimentos; track estudo.repositorio) {
+              <article>
+                <h3>{{ estudo.titulo }}</h3>
+                <p>{{ estudo.texto }}</p>
+                <a [href]="perfil.github + '/' + estudo.repositorio"
+                   [attr.aria-label]="'Ver código de ' + estudo.titulo">Ver código ↗</a>
+              </article>
+            }
+          </div>
+        }
+        @case ('curriculo') {
+          <h3>Estágio em desenvolvimento de software</h3>
+          <p>Estudante de Análise e Desenvolvimento de Sistemas na Fatec São Caetano do Sul, com experiência acadêmica em APIs Java, aplicativos Flutter e bancos de dados relacionais. Inglês intermediário.</p>
+          <a class="baixar" [href]="perfil.curriculo" download="Curriculo-Caua-Veras-Pereira.pdf">↓ Baixar currículo (PDF)</a>
+        }
+        @case ('contato') {
+          <p>Quer conversar sobre uma vaga de estágio ou sobre algum dos projetos? Escreva para mim ou me encontre nas redes.</p>
+          <nav aria-label="Contato profissional">
+            <a [href]="'mailto:' + perfil.email">{{ perfil.email }}</a>
+            <a [href]="perfil.linkedin">LinkedIn ↗</a>
+            <a [href]="perfil.github">GitHub ↗</a>
+          </nav>
+        }
       }
-      <button class="voltar" type="button" (click)="voltar.emit()">Voltar ao mapa</button>
     </div>
     @if (fase.rota === 'sobre-mim') {
       <img class="sobre-arte" src="portfolio/caua-e-gato.png" alt="Cauã em pixel art com traje azul e um gato preto"

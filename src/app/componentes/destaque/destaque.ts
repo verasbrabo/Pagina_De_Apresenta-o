@@ -1,38 +1,22 @@
-import { DOCUMENT } from '@angular/common';
-import { Component, inject, signal, ViewEncapsulation } from '@angular/core';
+import { Component, ViewEncapsulation } from '@angular/core';
 import { marked } from 'marked';
+import texto from '../../../../public/projeto-destaque/conteudo.md';
 
+// Inclui o texto no build para manter a posição das seções mesmo em acessos por link direto.
 @Component({
   selector: 'app-destaque',
-  template: `<div class="destaque-markdown" [innerHTML]="conteudo()"></div>`,
+  template: '<article class="destaque-markdown" [innerHTML]="conteudo"></article>',
   styleUrl: './destaque.css',
-  // O HTML do Markdown é inserido em tempo de execução. O prefixo limita os estilos à seção.
+  // O HTML gerado pelo Markdown recebe apenas regras com o prefixo da seção.
   encapsulation: ViewEncapsulation.None,
 })
 export class Destaque {
-  protected readonly conteudo = signal('Carregando projeto…');
-
-  constructor() {
-    const base = inject(DOCUMENT).baseURI;
-    const arquivo = new URL('projeto-destaque/conteudo.md', base);
-    void this.carregar(arquivo);
-  }
-
-  private async carregar(arquivo: URL) {
-    try {
-      const resposta = await fetch(arquivo);
-      if (!resposta.ok) throw new Error('Markdown indisponível');
-      const texto = await resposta.text();
-      const renderizado = await marked.parse(texto, {
-        walkTokens(token) {
-          if (token.type === 'image' && 'href' in token && typeof token.href === 'string') {
-            token.href = new URL(token.href, arquivo).href;
-          }
-        },
-      });
-      this.conteudo.set(renderizado);
-    } catch {
-      this.conteudo.set('A descrição do projeto está indisponível.');
-    }
-  }
+  protected readonly conteudo = marked.parse(texto, {
+    async: false,
+    walkTokens(token) {
+      if (token.type === 'image' && 'href' in token && typeof token.href === 'string') {
+        token.href = new URL(token.href, new URL('projeto-destaque/', document.baseURI)).href;
+      }
+    },
+  });
 }

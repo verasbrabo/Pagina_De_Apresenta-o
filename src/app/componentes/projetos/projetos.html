@@ -1,0 +1,13 @@
+<div class="console projetos-console">
+  <div class="projetos-grade">
+    @for (item of projetos; track item.repositorio) {
+      <a class="stage projeto-cartao" [href]="github + '/' + item.repositorio">
+        <img [src]="'sprites/' + item.sprite + '.svg'" width="96" height="96" alt="">
+        <h3>{{ item.titulo }}</h3>
+        <p>{{ item.descricao }}</p>
+        <small>{{ item.tecnologias }}</small>
+        <span>{{ item.link }} ↗</span>
+      </a>
+    }
+  </div>
+</div>

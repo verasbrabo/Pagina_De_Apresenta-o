@@ -1,58 +1,86 @@
 :host { display: block; padding-bottom: 4rem; }
+:host([hidden]) { display: none; }
 .secao {
-  box-sizing: border-box;
-  margin: clamp(2rem, 7vw, 6rem) auto 0;
-  padding: clamp(1.15rem, 4vw, 3rem);
-  max-width: 65rem;
+  --espaco: clamp(1rem, 4vw, 3rem);
+  margin: clamp(1.5rem, 4vw, 3rem) auto 0;
+  padding: 0 var(--espaco) var(--espaco);
+  max-width: 68rem;
   background: #0b1728;
   border: 1px solid #496078;
+  border-top: 3px solid #6d97ba;
+  box-shadow: 0 8px #030916;
   scroll-margin-top: 1rem;
   color: #e0edf9;
-}
-.secao h2 {
-  margin: 0 0 1rem;
-  color: #ffc18e;
-  font-size: clamp(1.5rem, 4.6vw, 3rem);
-  line-height: 1.1;
   overflow-wrap: anywhere;
 }
-.secao h2:focus { outline: none; }
-.sobre {
-  display: grid;
-  grid-template-columns: 1.08fr .92fr;
-  align-items: center;
-  gap: 1rem;
-  min-height: clamp(26rem, 66vw, 42rem);
-  background:
-    radial-gradient(ellipse at 75% 55%, #2d4567, transparent 46%),
-    linear-gradient(130deg, #100e1c, #172740 72%, #2f232c);
-  border-color: #81533f;
+.barra, nav { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.5rem; }
+.barra {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  padding: .8rem 0;
+  margin-bottom: var(--espaco);
+  border-bottom: 1px solid #304661;
+  font-size: .88rem;
 }
-.sobre h2 { font-size: clamp(2rem, 6vw, 5rem); }
-.sobre p {
-  max-width: 35ch;
-  font-family: system-ui, sans-serif;
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  line-height: 1.6;
+.barra span, dt, b {
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-weight: bold;
 }
-.sobre-arte {
-  display: block;
-  justify-self: center;
-  width: min(100%, 28rem);
-  height: auto;
-  image-rendering: pixelated;
-}
+.voltar, a { color: #a6ddff; text-underline-offset: .25em; font-weight: bold; }
 .voltar {
-  margin-top: 1.3rem;
   padding: .55rem .8rem;
   border: 1px solid #66809d;
   background: #15243a;
-  color: #e4efff;
-  font: inherit;
+  font-family: inherit;
   cursor: pointer;
 }
-.voltar:focus-visible { outline: 2px solid #ffa969; outline-offset: 3px; }
-@media (max-width: 650px) {
-  .sobre { grid-template-columns: 1fr; min-height: auto; }
+.voltar:hover, a:hover { color: #ffbc83; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+h2 {
+  margin-bottom: 1.5rem;
+  color: #ffc18e;
+  font-size: clamp(1.6rem, 4.6vw, 3rem);
+  letter-spacing: -.045em;
+  line-height: 1.05;
+  text-shadow: 2px 3px #693729;
+}
+h2:focus { outline: none; }
+h3 { margin: 0; font-size: 1.17rem; }
+p {
+  max-width: 67ch;
+  margin: .55rem 0 1.2rem;
+  color: #c7d9ed;
+  font: 1.05rem/1.65 system-ui, sans-serif;
+}
+.sobre {
+  display: grid;
+  grid-template-columns: 1.12fr .88fr;
+  align-items: center;
+  column-gap: 1rem;
+  background: radial-gradient(ellipse at 75% 55%, #2d4567, transparent 46%),
+    linear-gradient(130deg, #100e1c, #172740 72%, #2f232c);
+  border-color: #b66d47;
+}
+.sobre h2 { font-size: clamp(2.1rem, 6vw, 5rem); }
+.sobre-arte { justify-self: center; width: min(100%, 28rem); height: auto; image-rendering: pixelated; }
+.habilidades, .estudos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); }
+.habilidades { grid-template-columns: 1fr 1fr; margin: 0; }
+.habilidades div, article { background: #101f36; border-left: 3px solid #447ea6; padding: 1.2rem; }
+dt { margin-bottom: .55rem; }
+dd { display: inline-block; margin: .25rem .4rem .25rem 0; padding: .3rem .55rem; background: #1b3657; }
+article { display: flex; flex-direction: column; }
+article a { margin-top: auto; }
+.linha { margin: 0; padding: 0; list-style: none; }
+li { display: grid; grid-template-columns: 8rem 1fr; padding-left: 1.5rem; position: relative; }
+li:not(:last-child) { border-left: 2px solid #315b81; padding-bottom: .8rem; }
+li::before { content: ''; position: absolute; top: .2rem; left: -.43rem; width: .75rem; height: .75rem; background: var(--orange); box-shadow: 0 0 0 3px #472d30; }
+.baixar { display: inline-block; padding: .85rem 1rem; background: #ffb072; color: #10192a; text-decoration: none; box-shadow: 0 4px #a95536; }
+.baixar:hover { background: #ffcb94; color: #10192a; }
+@media (max-width: 700px) {
+  .sobre, .habilidades, li { grid-template-columns: 1fr; }
   .sobre-arte { width: min(100%, 19rem); }
+  b { margin-bottom: .5rem; }
+  .barra { font-size: .78rem; }
 }

@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, Injector, afterNextRender, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { Abertura } from './componentes/abertura/abertura';
@@ -11,7 +11,7 @@ import { Seletor } from './componentes/seletor/seletor';
   selector: 'app-root',
   imports: [Abertura, Seletor, Secoes],
   template: `
-    <div class="tunel" aria-hidden="true">
+    <div class="tunel" [hidden]="exibirConteudos()" aria-hidden="true">
       <div class="tunel-arco" style="--escala: .42; --opacidade: .38"></div>
       <div class="tunel-arco" style="--escala: .57; --opacidade: .5"></div>
       <div class="tunel-arco" style="--escala: .75; --opacidade: .7"></div>
@@ -23,16 +23,18 @@ import { Seletor } from './componentes/seletor/seletor';
     }
     <main [attr.inert]="exibirAbertura() ? '' : null">
       <header>Cauã / Portfólio</header>
-      <div>
+      <div [hidden]="exibirConteudos()">
         <div class="intro"><h1 #tituloMapa tabindex="-1">Seleção de fases</h1></div>
         <app-seletor #seletor (faseEscolhida)="abrirSecao($event)" />
       </div>
-      <app-secoes #secoes (voltar)="voltarAoMapa()" />
+      <app-secoes #secoes [hidden]="!exibirConteudos()" (voltar)="voltarAoMapa()" />
     </main>
   `,
 })
 export class App {
   protected readonly exibirAbertura = signal(true);
+  protected readonly exibirConteudos = signal(false);
+  private readonly injector = inject(Injector);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
   private faseDaRota: Fase | null = null;
@@ -65,12 +67,14 @@ export class App {
     this.faseDaRota = fase;
 
     if (!fase) {
+      this.exibirConteudos.set(false);
       if (anterior) {
         this.exibirAbertura.set(false);
-        requestAnimationFrame(() => {
+        afterNextRender(() => {
+          if (this.faseDaRota) return;
           this.focarMapa();
           this.seletor().focarFase(anterior);
-        });
+        }, { injector: this.injector });
       }
       return;
     }
@@ -87,14 +91,15 @@ export class App {
     if (this.faseDaRota) {
       this.mostrarSecao(this.faseDaRota);
     } else if (pulada) {
-      requestAnimationFrame(() => this.focarMapa());
+      afterNextRender(() => this.focarMapa(), { injector: this.injector });
     }
   }
 
   private mostrarSecao(fase: Fase) {
-    requestAnimationFrame(() => {
+    this.exibirConteudos.set(true);
+    afterNextRender(() => {
       if (this.faseDaRota === fase) this.secoes().mostrar(fase.rota);
-    });
+    }, { injector: this.injector });
   }
 
   private focarMapa() {

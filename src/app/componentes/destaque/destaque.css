@@ -1,20 +1,76 @@
 .destaque-markdown {
-  color: #c8dbed;
-  font-size: 1rem;
-  line-height: 1.65;
+  color: #c9dbed;
+  font: 1.075rem/1.7 system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
-.destaque-markdown p { margin-block: .6rem 1rem; }
+.destaque-markdown h3, .destaque-markdown h4 {
+  font: bold clamp(1.24rem, 3vw, 1.65rem)/1.25 "Courier New", monospace;
+  color: #92d7ff;
+  margin: 2rem auto .9rem;
+  max-width: 46rem;
+}
+.destaque-markdown h3 {
+  margin: 0;
+  max-width: none;
+  --margem: clamp(1rem, 4vw, 2.8rem);
+  padding: var(--margem) var(--margem) 0;
+  background: linear-gradient(110deg, #092750, #184572 70%, #14668a);
+  color: white;
+  border-left: 5px solid #ffa969;
+  border-bottom: 3px solid #428fbc;
+  font-size: clamp(1.7rem, 4.4vw, 3rem);
+  text-shadow: 3px 3px #112944;
+}
+.destaque-markdown p, .destaque-markdown ul, .destaque-markdown ol {
+  max-width: 46rem;
+  margin: 1rem auto;
+}
+.destaque-markdown h3 + p {
+  color: #ffe0ba;
+  font-size: 1.22em;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-top: 1.8rem;
+}
+.destaque-markdown strong { color: #fbfcff; }
+.destaque-markdown ul { padding-left: 1.25rem; }
+.destaque-markdown li { margin-bottom: .9rem; }
+.destaque-markdown li::marker { color: #ffa969; }
+.destaque-markdown ol {
+  counter-reset: etapa;
+  list-style: none;
+  padding: 0;
+}
+.destaque-markdown ol li {
+  counter-increment: etapa;
+  position: relative;
+  padding-left: 3.15rem;
+}
+.destaque-markdown ol li::before {
+  content: counter(etapa, decimal-leading-zero);
+  position: absolute;
+  top: .18rem;
+  left: 0;
+  padding: .35rem;
+  color: #ffbf89;
+  background: #272534;
+  border: 1px solid #b37147;
+  font: bold 1.05rem monospace;
+}
 .destaque-markdown img {
-  display: inline-block;
+  display: block;
   max-width: 100%;
   height: auto;
-  margin: .65rem .55rem .65rem 0;
+  margin: 1rem auto;
   border: 1px solid #506981;
 }
-.destaque-markdown pre {
-  overflow: auto;
-  padding: 1rem;
-  background: #101e30;
-}
 .destaque-markdown a { color: #96cbff; }
+/* Faixa em pixel art da orla do Apollo, sem ocupar o espaço das capturas do aplicativo. */
+.destaque-markdown h3::after {
+  content: '';
+  display: block;
+  height: clamp(5rem, 14vw, 9.25rem);
+  margin: var(--margem) calc(-1 * var(--margem)) 0;
+  background: url('../../../../public/projeto-destaque/orla.svg') center / cover;
+  image-rendering: pixelated;
+}

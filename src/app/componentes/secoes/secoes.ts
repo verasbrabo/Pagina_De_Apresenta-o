@@ -1,5 +1,6 @@
 import { Component, ElementRef, output, viewChildren } from '@angular/core';
 import { conteudoDasFases } from '../../conteudo';
+import { perfil, habilidades, trajetoria, experimentos } from '../../perfil';
 import { Destaque } from '../destaque/destaque';
 import { Projetos } from '../projetos/projetos';
 
@@ -8,6 +9,7 @@ function ordemNaPagina(rota: string) {
   return posicao < 0 ? 3 : posicao;
 }
 
+// Organiza as oito seções e move o foco para o destino indicado pelo seletor.
 @Component({
   selector: 'app-secoes',
   imports: [Destaque, Projetos],
@@ -19,8 +21,10 @@ export class Secoes {
   protected readonly fases = Array.from(conteudoDasFases.values()).sort(
     (a, b) => ordemNaPagina(a.rota) - ordemNaPagina(b.rota),
   );
-  // Troque pelo nome completo quando quiser.
-  protected readonly nomeCompleto = 'Cauã';
+  protected readonly perfil = perfil;
+  protected readonly habilidades = habilidades;
+  protected readonly trajetoria = trajetoria;
+  protected readonly experimentos = experimentos;
   private readonly destinos = viewChildren<ElementRef<HTMLElement>>('destino');
 
   mostrar(rota: string) {
