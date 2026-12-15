@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, ViewEncapsulation, afterNextRender, inject } from '@angular/core';
 import { marked } from 'marked';
 import texto from '../../../../public/projeto-destaque/conteudo.md';
 
@@ -11,6 +11,19 @@ import texto from '../../../../public/projeto-destaque/conteudo.md';
   encapsulation: ViewEncapsulation.None,
 })
 export class Destaque {
+  constructor() {
+    // Os links do Markdown só existem no DOM depois que o Angular renderiza o artigo.
+    const artigo = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    afterNextRender(() => {
+      for (const link of artigo.querySelectorAll<HTMLAnchorElement>('a[href]:not([download])')) {
+        if (['http:', 'https:'].includes(link.protocol) && link.origin !== location.origin) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+      }
+    });
+  }
+
   protected readonly conteudo = marked.parse(texto, {
     async: false,
     walkTokens(token) {

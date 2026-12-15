@@ -43,6 +43,7 @@
                 <h3>{{ estudo.titulo }}</h3>
                 <p>{{ estudo.texto }}</p>
                 <a [href]="perfil.github + '/' + estudo.repositorio"
+                   target="_blank" rel="noopener noreferrer"
                    [attr.aria-label]="'Ver código de ' + estudo.titulo">Ver código ↗</a>
               </article>
             }
