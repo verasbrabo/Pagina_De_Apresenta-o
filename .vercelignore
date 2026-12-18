@@ -1,0 +1,6 @@
+.env
+.env.*
+*.env
+.angular/
+dist/
+node_modules/

@@ -1,12 +1,3 @@
-// Configuração pública do modelo do EmailJS. Nunca inclua uma chave privada aqui.
-const emailjs = {
-  service_id: '',
-  template_id: '',
-  user_id: '', // Public Key
-};
-
-export const envioDireto = Object.values(emailjs).every(valor => valor.trim().length > 0);
-
 export interface Mensagem {
   nome: string;
   email: string;
@@ -14,15 +5,16 @@ export interface Mensagem {
   mensagem: string;
 }
 
-// O destinatário fica fixo no painel do EmailJS. O e-mail do visitante é o Reply-To.
+// Somente os campos digitados saem do navegador. A API confirma o envio com HTTP 204.
 export async function enviarMensagem(dados: Mensagem) {
-  const resposta = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+  const resposta = await fetch('/api/contato', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...emailjs, template_params: dados }),
+    body: JSON.stringify(dados),
     signal: AbortSignal.timeout(15000),
+    redirect: 'error',
   });
-  if (!resposta.ok) throw new Error('Falha no envio da mensagem.');
+  if (resposta.status !== 204) throw new Error('Envio não confirmado.');
 }
 
 // Permite escrever mesmo quando o serviço ainda não está configurado ou está fora do ar.

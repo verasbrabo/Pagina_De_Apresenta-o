@@ -58,7 +58,7 @@ button {
 button:hover { background: #ffc68c; }
 button:disabled { cursor: wait; opacity: .7; }
 button:focus-visible, a:focus-visible { outline: 2px solid #73daff; outline-offset: 4px; }
-.aviso, [role=status] p { margin-top: 1rem; font-size: .93rem; }
+[role=status] p { margin-top: 1rem; font-size: .93rem; }
 [role=status] p { color: #ffce9d; }
 @media (max-width: 850px) {
   :host { grid-template-columns: minmax(0, 1fr); }

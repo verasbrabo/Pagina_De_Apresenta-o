@@ -32,16 +32,10 @@
     <label>Mensagem
       <textarea name="mensagem" placeholder="Escreva sua mensagem aqui…" rows="5" maxlength="2000" required></textarea>
     </label>
-    @if (!envioDireto) {
-      <p class="aviso">O botão abre seu aplicativo de e-mail. Confirme o envio por lá.</p>
-    }
     <button type="submit">{{ estado() === 'enviando' ? 'Enviando…' : 'Enviar mensagem' }} <span aria-hidden="true">➜</span></button>
   </fieldset>
   <div role="status" aria-live="polite">
     @switch (estado()) {
-      @case ('rascunho') {
-        <p>Se o aplicativo não abriu, copie sua mensagem e envie para {{ perfil.email }}.</p>
-      }
       @case ('enviada') { <p>Mensagem enviada. Obrigado pelo contato!</p> }
       @case ('erro') {
         <p>Não foi possível confirmar o envio. Tente novamente ou

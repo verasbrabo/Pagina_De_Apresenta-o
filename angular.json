@@ -86,6 +86,7 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": { "proxyConfig": "servidor/proxy.mjs" },
           "configurations": {
             "production": {
               "buildTarget": "portal:build:production"

@@ -1,14 +1,16 @@
-# Envio do formulário de contato
+# Envio pelo servidor
 
-Sem configuração, o botão de envio abre o aplicativo de e-mail com o destinatário, assunto e mensagem preenchidos. O visitante confirma o envio no aplicativo.
+O Angular envia apenas os quatro campos do formulário para `POST /api/contato`. O servidor Node lê a configuração e chama a [API do EmailJS](https://www.emailjs.com/docs/rest-api/send/). O navegador só mostra a confirmação após receber HTTP 204. Em caso de falha, preserva o texto e oferece um rascunho no aplicativo de e-mail.
 
-## Ativar o envio direto
+## Execução local
 
-1. Conecte sua conta de e-mail em [Email Services](https://dashboard.emailjs.com/admin) e crie um modelo no [EmailJS](https://dashboard.emailjs.com/admin/templates).
-2. No campo **To Email**, use seu endereço fixo. Em **Reply To**, use `{{email}}`. Mantenha o remetente padrão do serviço.
-3. Configure o assunto como `[Portfólio] {{assunto}}` e o corpo com o exemplo abaixo.
-4. Preencha `service_id`, `template_id` e `user_id` (Public Key) em [emailjs.ts](emailjs.ts). Esses dados ficam visíveis no navegador. Nunca inclua uma chave privada ou senha.
-5. Compile o projeto com `npm run build` e publique a nova versão. Confira o recebimento de uma mensagem e o endereço de resposta.
+Use Node 24 e execute `npm start` ou `ng serve`. O proxy inicia a API local automaticamente. Reinicie o comando depois de mudar a configuração do servidor.
+
+Os dados ficam em `~/.config/portfolio-caua/emailjs.env` com permissão 600 ou nas variáveis de ambiente do servidor. As variáveis são `EMAILJS_SERVICE_ID`, `EMAILJS_TEMPLATE_ID` e `EMAILJS_PUBLIC_KEY`. Se a conta exigir autenticação adicional, use `EMAILJS_PRIVATE_KEY` apenas no servidor. Mantenha as credenciais fora do repositório, dos arquivos públicos e das configurações de compilação do Angular.
+
+## Configuração da conta
+
+Habilite chamadas de servidor em [Segurança do EmailJS](https://dashboard.emailjs.com/admin/account/security), conforme o [guia para Node.js](https://github.com/emailjs-com/emailjs-nodejs). No [modelo de e-mail](https://dashboard.emailjs.com/admin/templates), use seu endereço fixo em **To Email** e `{{email}}` em **Reply To**. Para o assunto, use `[Portfólio] {{assunto}}`. Use o exemplo abaixo no corpo da mensagem.
 
 ```text
 Mensagem de {{nome}} <{{email}}>
@@ -16,4 +18,8 @@ Mensagem de {{nome}} <{{email}}>
 {{mensagem}}
 ```
 
-O componente usa a [API de envio](https://www.emailjs.com/docs/rest-api/send/) com [variáveis do modelo](https://www.emailjs.com/docs/user-guide/dynamic-variables-templates/). Em caso de erro, o formulário preserva os dados e oferece um link para abrir o rascunho no aplicativo de e-mail.
+## Hospedagem
+
+A Vercel publica a interface de `dist/portal/browser` e executa `api/contato.mjs` em `/api/contato`. Cadastre as quatro variáveis como segredos no ambiente de produção da Vercel. Depois de alterar um segredo, faça uma nova implantação. A versão na Vercel não lê o arquivo local de credenciais.
+
+O build estático contém somente a interface. Execute `node servidor/contato.mjs` em um servidor Node separado do diretório público. No mesmo domínio do site, encaminhe `/api/contato` para `127.0.0.1:4300` (ou a porta definida em `PORT`), preservando o cabeçalho Host. Configure as variáveis no ambiente privado da hospedagem.

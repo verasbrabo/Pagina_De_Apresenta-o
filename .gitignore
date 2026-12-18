@@ -42,3 +42,8 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Arquivos locais e segredos de implantação
+.env*
+*.env
+.vercel/
